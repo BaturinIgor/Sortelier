@@ -1,2 +1,2 @@
-Có gì mới trong phiên bản 1.2.1:
+Có gì mới trong phiên bản 1.2.2:
 - Sửa lỗi và cải tiến

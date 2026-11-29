@@ -1,2 +1,2 @@
-1.2.1 sürümündeki yenilikler:
+1.2.2 sürümündeki yenilikler:
 - Hata düzeltmeleri ve iyileştirmeler

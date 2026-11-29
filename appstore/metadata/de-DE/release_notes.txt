@@ -1,2 +1,2 @@
-Neu in 1.2.1:
+Neu in 1.2.2:
 - Fehlerbehebungen und Verbesserungen

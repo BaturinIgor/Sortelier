@@ -1,2 +1,2 @@
-What's new in 1.2.1:
+What's new in 1.2.2:
 - Bug fixes and improvements
