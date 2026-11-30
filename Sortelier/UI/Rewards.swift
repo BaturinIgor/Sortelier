@@ -136,6 +136,7 @@ struct TimerBadge: View {
         HStack(spacing: 4) {
             Image(systemName: "clock.fill").font(.system(size: 11, weight: .heavy))
             Text(text).font(Theme.rounded(12, .black)).monospacedDigit()
+                .lineLimit(1).minimumScaleFactor(0.6) // длинные языки на узком iPhone: ужимаем, а не обрезаем
         }
         .foregroundColor(Color(red: 1.0, green: 0.91, blue: 0.68))
         .padding(.horizontal, 9)
