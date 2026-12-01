@@ -1,2 +1,2 @@
-Nouveautés de la version 1.2.1 :
+Nouveautés de la version 1.2.2 :
 - Corrections de bugs et améliorations

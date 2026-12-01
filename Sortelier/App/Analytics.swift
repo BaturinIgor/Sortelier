@@ -38,12 +38,54 @@ enum Analytics {
            let options = FirebaseOptions(contentsOfFile: path) {
             FirebaseApp.configure(options: options)
             configured = true
+            // до первого события: DevDash и отчеты GA4 оставляют только build_type = appstore
+            setBuildType(receiptBuildType)
             updateConsent()
             // в Info.plist сбор выключен (FIREBASE_ANALYTICS_COLLECTION_ENABLED = false), включаем после consent
             FirebaseAnalytics.Analytics.setAnalyticsCollectionEnabled(true)
+            // еще раз: пока сбор выключен, Firebase может не сохранить свойство
+            setBuildType(receiptBuildType)
+            refineBuildType()
             refreshUser()
         }
         log("app_open")
+    }
+
+    // MARK: Тип сборки
+
+    /// User property build_type: по нему в GA4 и DevDash отсекаются свои устройства.
+    enum BuildType: String {
+        case debug, testflight, appstore
+    }
+
+    /// Тип сборки сразу, без ожидания: AppTransaction асинхронный, а свойство нужно до первого события.
+    /// У TestFlight чек называется sandboxReceipt, у ad hoc и сборок из Xcode есть embedded.mobileprovision.
+    /// На iOS 15 другого способа нет.
+    private static var receiptBuildType: BuildType {
+        #if DEBUG || targetEnvironment(simulator)
+        return .debug
+        #else
+        if Bundle.main.path(forResource: "embedded", ofType: "mobileprovision") != nil { return .testflight }
+        return Bundle.main.appStoreReceiptURL?.lastPathComponent == "sandboxReceipt" ? .testflight : .appstore
+        #endif
+    }
+
+    /// Уточняет тип сборки по AppTransaction (iOS 16+). Если Apple не ответил, остается тип по чеку.
+    private static func refineBuildType() {
+        #if !DEBUG && !targetEnvironment(simulator)
+        guard #available(iOS 16, *) else { return }
+        Task { @MainActor in
+            guard let result = try? await AppTransaction.shared else { return }
+            switch result {
+            case .verified(let transaction), .unverified(let transaction, _):
+                setBuildType(transaction.environment == .production ? .appstore : .testflight)
+            }
+        }
+        #endif
+    }
+
+    private static func setBuildType(_ type: BuildType) {
+        FirebaseAnalytics.Analytics.setUserProperty(type.rawValue, forName: "build_type")
     }
 
     // MARK: Согласие
