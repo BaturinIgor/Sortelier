@@ -1,0 +1,300 @@
+      Other, 0x1176a0c80, {{0.0, 0.0}, {390.0, 844.0}}
+        Other, 0x1176a0dc0, {{0.0, 0.0}, {390.0, 844.0}}
+          Other, 0x1176a0f00, {{0.0, 0.0}, {390.0, 844.0}}
+            Other, 0x1176a1040, {{0.0, 0.0}, {390.0, 844.0}}
+              Image, 0x1176a1180, {{0.0, 0.0}, {390.0, 844.0}}
+              ScrollView, 0x1176a12c0, {{0.0, 0.0}, {390.0, 844.0}}
+                Other, 0x1176a1400, {{0.0, -11842.3}, {390.0, 16060.3}}
+                  Image, 0x1176a1540, {{44.0, -11706.7}, {46.0, 46.0}}
+                  StaticText, 0x1176a1680, {{102.0, -11714.3}, {162.7, 23.3}}, label: 'Греческая таверна'
+                  StaticText, 0x1176a17c0, {{102.0, -11689.0}, {157.7, 35.7}}, label: 'Откроется после кухни: Испанская кухня'
+                  Image, 0x1176a1900, {{314.0, -11699.7}, {32.0, 32.0}}
+                  Image, 0x1176a1a40, {{44.0, -11597.7}, {46.0, 46.0}}
+                  StaticText, 0x1176a1b80, {{102.0, -11605.3}, {147.0, 23.3}}, label: 'Испанская кухня'
+                  StaticText, 0x1176a1cc0, {{102.0, -11580.0}, {157.7, 35.7}}, label: 'Откроется после кухни: Корейская кухня'
+                  Image, 0x1176a1e00, {{314.0, -11590.7}, {32.0, 32.0}}
+                  Image, 0x1176a1f40, {{44.0, -11488.7}, {46.0, 46.0}}
+                  StaticText, 0x1176a2080, {{102.0, -11496.3}, {147.7, 23.3}}, label: 'Корейская кухня'
+                  StaticText, 0x1176a21c0, {{102.0, -11471.0}, {157.7, 35.7}}, label: 'Откроется после кухни: Индийская кухня'
+                  Image, 0x1176a2300, {{314.0, -11481.7}, {32.0, 32.0}}
+                  Image, 0x1176a2440, {{44.0, -11379.7}, {46.0, 46.0}}
+                  StaticText, 0x1176a2580, {{102.0, -11387.3}, {150.0, 23.3}}, label: 'Индийская кухня'
+                  StaticText, 0x1176a26c0, {{102.0, -11362.0}, {157.7, 35.7}}, label: 'Откроется после кухни: Китайская кухня'
+                  Image, 0x1176a2800, {{314.0, -11372.7}, {32.0, 32.0}}
+                  Image, 0x1176a2940, {{147.0, -11264.3}, {96.0, 96.0}}
+                  StaticText, 0x1176a2a80, {{91.8, -11156.3}, {206.3, 33.0}}, label: 'Китайская кухня'
+                  StaticText, 0x1176a2bc0, {{90.5, -11111.3}, {209.0, 19.3}}, label: 'Димсамы, лапша и мапо тофу'
+                  StaticText, 0x1176a2d00, {{101.3, -11080.0}, {189.3, 3
+    t =    21.39s Get number of matches for: Elements matching predicate 'label CONTAINS "Огород"'
+    t =    21.84s Find the Button (Element at index 0)
+    t =    22.51s Find the "Огород, Огород, Огород, Огород, Огород, Огород, Огород, Огород, Огород, Огород" Button
+UITEST: tap 'Огород' -> Огород, Огород, Огород, Огород, Огород, Огород, Огород, Огород, Огород, Огород hittable=false
+    t =    23.16s Find the "Огород, Огород, Огород, Огород, Огород, Огород, Огород, Огород, Огород, Огород" Button
+    t =    23.86s Tap "Огород, Огород, Огород, Огород, Огород, Огород, Огород, Огород, Огород, Огород" Button[0.50, 0.50]
+    t =    23.86s     Wait for com.personal.sortelier to idle
+    t =    23.87s     Find the "Огород, Огород, Огород, Огород, Огород, Огород, Огород, Огород, Огород, Огород" Button
+    t =    24.39s     Check for interrupting elements affecting "Огород, Огород, Огород, Огород, Огород, Огород, Огород, Огород, Огород, Огород" Button
+    t =    24.91s     Synthesize event
+    t =    24.98s         Find the "Огород, Огород, Огород, Огород, Огород, Огород, Огород, Огород, Огород, Огород" Button
+    t =    25.53s         Find the "Огород, Огород, Огород, Огород, Огород, Огород, Огород, Огород, Огород, Огород" Button
+    t =    26.03s         Find the "Огород, Огород, Огород, Огород, Огород, Огород, Огород, Огород, Огород, Огород" Button
+    t =    26.83s     Wait for com.personal.sortelier to idle
+    t =    28.84s Find the Target Application 'com.personal.sortelier'
+    t =    29.40s Added attachment named '72_garden_or_same'
+    t =    29.41s Tear Down
+Test Case '-[SortelierUITests.RegressionTests testRailScreens]' passed (29.666 seconds).
+Test Case '-[SortelierUITests.RegressionTests testShopSections]' started.
+    t =     0.00s Start Test at 2026-12-03 11:18:07.298
+    t =     0.03s Set Up
+    t =     0.03s Open com.personal.sortelier
+    t =     0.03s     Launch com.personal.sortelier
+    t =     0.03s         Terminate com.personal.sortelier:50062
+2026-12-03 11:18:08.385 xcodebuild[2899:13536] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-03 11:18:08.386 xcodebuild[2899:13536] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.95s         Setting up automation session
+    t =     3.34s         Wait for com.personal.sortelier to idle
+    t =    11.19s Get number of matches for: Elements matching predicate 'label CONTAINS "12"'
+    t =    11.41s Find the Button (Element at index 0)
+    t =    11.46s Find the "12450" Button
+UITEST: tap '12' -> 12450 hittable=true
+    t =    11.53s Find the "12450" Button
+    t =    11.70s Tap "12450" Button
+    t =    11.70s     Wait for com.personal.sortelier to idle
+    t =    11.71s     Find the "12450" Button
+    t =    11.76s     Check for interrupting elements affecting "12450" Button
+    t =    11.86s     Synthesize event
+    t =    12.18s     Wait for com.personal.sortelier to idle
+    t =    14.42s Find the Target Application 'com.personal.sortelier'
+    t =    14.64s Added attachment named '91_coins_from_header'
+    t =    14.64s Checking existence of `Button (First Match)`
+    t =    14.70s Waiting 3.0s for Button (First Match) to exist
+    t =    15.73s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    15.73s         Checking existence of `Button (First Match)`
+UITEST: магазин открылся: OK (ищем 'Монеты')
+    t =    15.82s Get number of matches for: Elements matching predicate 'label CONTAINS "Бустеры"'
+    t =    15.88s Find the Button (Element at index 0)
+    t =    16.03s Find the "Бустеры" Button
+UITEST: tap 'Бустеры' -> Бустеры hittable=true
+    t =    16.13s Find the "Бустеры" Button
+    t =    16.21s Tap "Бустеры" Button
+    t =    16.21s     Wait for com.personal.sortelier to idle
+    t =    16.22s     Find the "Бустеры" Button
+    t =    16.28s     Check for interrupting elements affecting "Бустеры" Button
+    t =    16.32s     Synthesize event
+    t =    16.64s     Wait for com.personal.sortelier to idle
+    t =    18.69s Find the Target Application 'com.personal.sortelier'
+    t =    18.99s Added attachment named '92_shop_boosters'
+    t =    18.99s Get number of matches for: Elements matching predicate 'label CONTAINS "3 в ряд"'
+    t =    19.04s Find the Button (Element at index 0)
+    t =    19.10s Find the "3 в ряд" Button
+UITEST: tap '3 в ряд' -> 3 в ряд hittable=true
+    t =    19.18s Find the "3 в ряд" Button
+    t =    19.27s Tap "3 в ряд" Button
+    t =    19.27s     Wait for com.personal.sortelier to idle
+    t =    19.27s     Find the "3 в ряд" Button
+    t =    19.33s     Check for interrupting elements affecting "3 в ряд" Button
+    t =    19.39s     Synthesize event
+    t =    19.70s     Wait for com.personal.sortelier to idle
+    t =    21.74s Find the Target Application 'com.personal.sortelier'
+    t =    21.98s Added attachment named '93_shop_market'
+    t =    21.99s Get number of matches for: Elements matching predicate 'label CONTAINS "Выгодно"'
+    t =    22.07s Find the Button (Element at index 0)
+    t =    22.14s Find the "Выгодно" Button
+UITEST: tap 'Выгодно' -> Выгодно hittable=true
+    t =    22.23s Find the "Выгодно" Button
+    t =    22.32s Tap "Выгодно" Button
+    t =    22.32s     Wait for com.personal.sortelier to idle
+    t =    22.32s     Find the "Выгодно" Button
+    t =    22.39s     Check for interrupting elements affecting "Выгодно" Button
+    t =    22.47s     Synthesize event
+    t =    22.77s     Wait for com.personal.sortelier to idle
+    t =    24.79s Find the Target Application 'com.personal.sortelier'
+    t =    25.07s Added attachment named '94_shop_offers'
+    t =    25.07s Tear Down
+Test Case '-[SortelierUITests.RegressionTests testShopSections]' passed (25.318 seconds).
+Test Case '-[SortelierUITests.RegressionTests testVersion13Screens]' started.
+    t =     0.00s Start Test at 2026-12-03 11:18:32.616
+    t =     0.03s Set Up
+    t =     0.03s Open com.personal.sortelier
+    t =     0.03s     Launch com.personal.sortelier
+    t =     0.03s         Terminate com.personal.sortelier:52115
+2026-12-03 11:18:39.777 xcodebuild[2899:13536] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-03 11:18:39.783 xcodebuild[2899:13536] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     8.35s         Setting up automation session
+    t =     9.98s         Wait for com.personal.sortelier to idle
+    t =    18.01s Waiting 5.0s for "settings.gamecenter" Button to exist
+    t =    19.06s     Checking `Expect predicate `existsNoRetry == 1` for object "settings.gamecenter" Button`
+    t =    19.06s         Checking existence of `"settings.gamecenter" Button`
+    t =    19.70s Find the "settings.gamecenter" Button
+    t =    20.22s Find the Target Application 'com.personal.sortelier'
+    t =    20.83s Added attachment named '81_settings_gamecenter'
+UITEST: кнопка Game Center в настройках: OK
+    t =    20.83s Terminate com.personal.sortelier:53907
+    t =    21.89s Open com.personal.sortelier
+    t =    21.89s     Launch com.personal.sortelier
+2026-12-03 11:18:54.515 xcodebuild[2899:13536] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-03 11:18:54.516 xcodebuild[2899:13536] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    22.97s         Setting up automation session
+    t =    24.49s         Wait for com.personal.sortelier to idle
+    t =    32.16s Waiting 5.0s for "offer.starter.buy" Button to exist
+    t =    33.22s     Checking `Expect predicate `existsNoRetry == 1` for object "offer.starter.buy" Button`
+    t =    33.23s         Checking existence of `"offer.starter.buy" Button`
+    t =    33.78s Find the Target Application 'com.personal.sortelier'
+    t =    34.40s Added attachment named '82_starter_offer'
+UITEST: окно стартового набора: OK
+    t =    34.40s Find the "offer.starter.buy" Button
+    t =    35.06s Find the "offer.starter.buy" Button
+UITEST: цена на кнопке: $0.99 OK
+    t =    35.58s Tap "popup.close" Button
+    t =    35.58s     Wait for com.personal.sortelier to idle
+    t =    35.58s     Find the "popup.close" Button
+    t =    36.07s     Check for interrupting elements affecting "popup.close" Button
+    t =    36.51s     Synthesize event
+    t =    37.75s     Wait for com.personal.sortelier to idle
+    t =    38.78s Checking existence of `"offer.starter.buy" Button`
+    t =    39.34s Find the Target Application 'com.personal.sortelier'
+    t =    39.89s Added attachment named '83_starter_closed'
+UITEST: окно стартового набора закрывается крестиком: OK
+    t =    39.89s Terminate com.personal.sortelier:54751
+    t =    40.94s Open com.personal.sortelier
+    t =    40.94s     Launch com.personal.sortelier
+2026-12-03 11:19:13.635 xcodebuild[2899:13536] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-03 11:19:13.635 xcodebuild[2899:13536] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    41.95s         Setting up automation session
+    t =    43.46s         Wait for com.personal.sortelier to idle
+    t =    51.00s Waiting 5.0s for "cloud.load" Button to exist
+    t =    52.02s     Checking `Expect predicate `existsNoRetry == 1` for object "cloud.load" Button`
+    t =    52.03s         Checking existence of `"cloud.load" Button`
+    t =    52.68s Find the Target Application 'com.personal.sortelier'
+    t =    53.41s Added attachment named '84_cloud_offer'
+UITEST: окно прогресса из iCloud: OK
+    t =    53.42s Checking existence of `Button (First Match)`
+    t =    53.65s Tap Button (First Match)
+    t =    53.65s     Wait for com.personal.sortelier to idle
+    t =    53.66s     Find the Button (First Match)
+    t =    53.73s     Check for interrupting elements affecting "Оставить этот" Button
+    t =    54.23s     Synthesize event
+    t =    54.54s     Wait for com.personal.sortelier to idle
+    t =    55.54s Checking existence of `"cloud.load" Button`
+UITEST: окно iCloud закрывается кнопкой «Оставить этот»: OK
+    t =    56.02s Tear Down
+Test Case '-[SortelierUITests.RegressionTests testVersion13Screens]' passed (56.647 seconds).
+Test Case '-[SortelierUITests.RegressionTests testWinBadges]' started.
+    t =     0.00s Start Test at 2026-12-03 11:19:29.264
+    t =     0.08s Set Up
+    t =     0.08s Open com.personal.sortelier
+    t =     0.08s     Launch com.personal.sortelier
+    t =     0.08s         Terminate com.personal.sortelier:55766
+2026-12-03 11:19:30.528 xcodebuild[2899:13536] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-03 11:19:30.528 xcodebuild[2899:13536] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.86s         Setting up automation session
+    t =     3.28s         Wait for com.personal.sortelier to idle
+    t =    13.49s Find the Target Application 'com.personal.sortelier'
+    t =    14.35s Added attachment named '71_win'
+    t =    14.35s Checking existence of `Button (First Match)`
+    t =    14.43s Waiting 3.0s for Button (First Match) to exist
+    t =    15.48s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    15.48s         Checking existence of `Button (First Match)`
+UITEST: окно победы с кнопкой Дальше: OK (ищем 'Дальше')
+    t =    15.55s Checking existence of `Button (First Match)`
+    t =    15.74s Waiting 3.0s for Button (First Match) to exist
+    t =    16.80s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    16.80s         Checking existence of `Button (First Match)`
+UITEST: значок стрика в окне победы: OK (ищем 'Стрик')
+    t =    16.99s Get number of matches for: Elements matching predicate 'label CONTAINS "Стрик"'
+    t =    17.57s Find the Button (Element at index 0)
+    t =    18.08s Find the "Стрик: день 4" Button
+UITEST: tap 'Стрик' -> Стрик: день 4 hittable=true
+    t =    18.57s Find the "Стрик: день 4" Button
+    t =    19.06s Tap "Стрик: день 4" Button
+    t =    19.06s     Wait for com.personal.sortelier to idle
+    t =    19.06s     Find the "Стрик: день 4" Button
+    t =    19.57s     Check for interrupting elements affecting "Стрик: день 4" Button
+    t =    20.10s     Synthesize event
+    t =    20.46s     Wait for com.personal.sortelier to idle
+    t =    22.48s Find the Target Application 'com.personal.sortelier'
+    t =    23.28s Added attachment named '72_win_badge'
+    t =    23.28s Checking existence of `Button (First Match)`
+    t =    23.64s Waiting 3.0s for Button (First Match) to exist
+    t =    24.68s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    24.68s         Checking existence of `Button (First Match)`
+UITEST: полный текст значка по тапу: OK (ищем 'Стрик: день')
+    t =    24.92s Get number of matches for: Elements matching predicate 'label CONTAINS "Дальше"'
+    t =    25.59s Find the Button (Element at index 0)
+    t =    26.11s Find the "Дальше" Button
+UITEST: tap 'Дальше' -> Дальше hittable=true
+    t =    26.59s Find the "Дальше" Button
+    t =    27.18s Tap "Дальше" Button
+    t =    27.18s     Wait for com.personal.sortelier to idle
+    t =    27.19s     Find the "Дальше" Button
+    t =    27.81s     Check for interrupting elements affecting "Дальше" Button
+    t =    28.38s     Synthesize event
+    t =    28.74s     Wait for com.personal.sortelier to idle
+    t =    30.78s Find the Target Application 'com.personal.sortelier'
+    t =    31.71s Added attachment named '73_next_level'
+    t =    31.71s Checking existence of `Button (First Match)`
+    t =    33.01s Waiting 3.0s for StaticText (First Match) to exist
+    t =    34.04s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    34.05s         Checking existence of `StaticText (First Match)`
+UITEST: следующий уровень открылся: OK (ищем 'Уровень 36')
+    t =    34.09s Tear Down
+Test Case '-[SortelierUITests.RegressionTests testWinBadges]' passed (34.363 seconds).
+Test Case '-[SortelierUITests.RegressionTests testWinRestart]' started.
+    t =     0.00s Start Test at 2026-12-03 11:20:03.628
+    t =     0.03s Set Up
+    t =     0.03s Open com.personal.sortelier
+    t =     0.03s     Launch com.personal.sortelier
+    t =     0.03s         Terminate com.personal.sortelier:56892
+2026-12-03 11:20:04.668 xcodebuild[2899:13536] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-03 11:20:04.668 xcodebuild[2899:13536] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.89s         Setting up automation session
+    t =     3.21s         Wait for com.personal.sortelier to idle
+    t =    13.47s Checking existence of `Button (First Match)`
+    t =    13.64s Waiting 3.0s for Button (First Match) to exist
+    t =    14.70s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    14.70s         Checking existence of `Button (First Match)`
+UITEST: кнопка Начать заново в окне победы: OK (ищем 'Начать заново')
+    t =    14.84s Checking existence of `Button (First Match)`
+    t =    14.88s Waiting 3.0s for Button (First Match) to exist
+    t =    15.91s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    15.91s         Checking existence of `Button (First Match)`
+UITEST: кнопка На карту в окне победы: OK (ищем 'На карту')
+    t =    15.95s Get number of matches for: Elements matching predicate 'label CONTAINS "Начать заново"'
+    t =    16.50s Find the Button (Element at index 0)
+    t =    17.02s Find the "Начать заново" Button
+UITEST: tap 'Начать заново' -> Начать заново hittable=true
+    t =    17.51s Find the "Начать заново" Button
+    t =    18.05s Tap "Начать заново" Button
+    t =    18.05s     Wait for com.personal.sortelier to idle
+    t =    18.05s     Find the "Начать заново" Button
+    t =    18.55s     Check for interrupting elements affecting "Начать заново" Button
+    t =    19.09s     Synthesize event
+    t =    19.41s     Wait for com.personal.sortelier to idle
+    t =    21.42s Find the Target Application 'com.personal.sortelier'
+    t =    22.13s Added attachment named '76_win_restart'
+    t =    22.13s Checking existence of `Button (First Match)`
+    t =    23.99s Waiting 3.0s for StaticText (First Match) to exist
+    t =    25.04s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    25.04s         Checking existence of `StaticText (First Match)`
+UITEST: тот же уровень открылся заново: OK (ищем 'Уровень 35')
+    t =    25.08s Tear Down
+Test Case '-[SortelierUITests.RegressionTests testWinRestart]' passed (25.348 seconds).
+Test Suite 'RegressionTests' failed at 2026-12-03 11:20:28.976.
+	 Executed 14 tests, with 1 failure (0 unexpected) in 504.168 (504.183) seconds
+Test Suite 'SortelierUITests.xctest' failed at 2026-12-03 11:20:28.977.
+	 Executed 23 tests, with 1 failure (0 unexpected) in 758.305 (758.331) seconds
+Test Suite 'All tests' failed at 2026-12-03 11:20:28.977.
+	 Executed 23 tests, with 1 failure (0 unexpected) in 758.305 (758.337) seconds
+2026-12-03 11:21:01.958 xcodebuild[2899:13536] [MT] IDETestOperationsObserverDebug: 827.455 elapsed -- Testing started completed.
+2026-12-03 11:21:01.966 xcodebuild[2899:13536] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-03 11:21:01.966 xcodebuild[2899:13536] [MT] IDETestOperationsObserverDebug: 827.455 sec, +827.455 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Sortelier/Sortelier/result.xcresult
+
+Failing tests:
+	RegressionTests.testFreshMapShowsCurrentLevel()
+
+** TEST FAILED **
+
+Testing started

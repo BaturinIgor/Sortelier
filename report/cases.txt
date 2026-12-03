@@ -1,0 +1,53 @@
+Ignoring --strip-bitcode because --sign was not passed
+Ignoring --strip-bitcode because --sign was not passed
+Test Case '-[SortelierUITests.FlowTests testBookCoins]' started.
+Test Case '-[SortelierUITests.FlowTests testBookCoins]' passed (43.030 seconds).
+Test Case '-[SortelierUITests.FlowTests testClaimOneTap]' started.
+Test Case '-[SortelierUITests.FlowTests testClaimOneTap]' passed (62.032 seconds).
+Test Case '-[SortelierUITests.FlowTests testEventsSections]' started.
+Test Case '-[SortelierUITests.FlowTests testEventsSections]' passed (32.365 seconds).
+Test Case '-[SortelierUITests.FlowTests testEventsSectionsDirect]' started.
+Test Case '-[SortelierUITests.FlowTests testEventsSectionsDirect]' passed (23.531 seconds).
+Test Case '-[SortelierUITests.FlowTests testKitchenSections]' started.
+Test Case '-[SortelierUITests.FlowTests testKitchenSections]' passed (17.265 seconds).
+Test Case '-[SortelierUITests.FlowTests testLockedMiniGames]' started.
+Test Case '-[SortelierUITests.FlowTests testLockedMiniGames]' passed (21.211 seconds).
+Test Case '-[SortelierUITests.FlowTests testMapBiomes]' started.
+Test Case '-[SortelierUITests.FlowTests testMapBiomes]' passed (16.321 seconds).
+Test Case '-[SortelierUITests.FlowTests testQuestsGo]' started.
+Test Case '-[SortelierUITests.FlowTests testQuestsGo]' passed (20.478 seconds).
+Test Case '-[SortelierUITests.FlowTests testUnlockNews]' started.
+Test Case '-[SortelierUITests.FlowTests testUnlockNews]' passed (17.904 seconds).
+Test Suite 'FlowTests' passed at 2026-12-03 11:12:04.792.
+Test Case '-[SortelierUITests.RegressionTests testAchievementsGo]' started.
+Test Case '-[SortelierUITests.RegressionTests testAchievementsGo]' passed (35.517 seconds).
+Test Case '-[SortelierUITests.RegressionTests testFeedbackButton]' started.
+Test Case '-[SortelierUITests.RegressionTests testFeedbackButton]' passed (16.720 seconds).
+Test Case '-[SortelierUITests.RegressionTests testFreshMapShowsCurrentLevel]' started.
+/Users/runner/work/Sortelier/Sortelier/tools/uitest/Tests/RegressionTests.swift:77: error: -[SortelierUITests.RegressionTests testFreshMapShowsCurrentLevel] : XCTAssertTrue failed
+Test Case '-[SortelierUITests.RegressionTests testFreshMapShowsCurrentLevel]' failed (21.634 seconds).
+Test Case '-[SortelierUITests.RegressionTests testMarketFromMap]' started.
+Test Case '-[SortelierUITests.RegressionTests testMarketFromMap]' passed (47.373 seconds).
+Test Case '-[SortelierUITests.RegressionTests testMarketLivesPopup]' started.
+Test Case '-[SortelierUITests.RegressionTests testMarketLivesPopup]' passed (26.500 seconds).
+Test Case '-[SortelierUITests.RegressionTests testMarketWin]' started.
+Test Case '-[SortelierUITests.RegressionTests testMarketWin]' passed (34.419 seconds).
+Test Case '-[SortelierUITests.RegressionTests testMarketWinDouble]' started.
+Test Case '-[SortelierUITests.RegressionTests testMarketWinDouble]' passed (37.319 seconds).
+Test Case '-[SortelierUITests.RegressionTests testNewKitchens]' started.
+Test Case '-[SortelierUITests.RegressionTests testNewKitchens]' passed (99.074 seconds).
+Test Case '-[SortelierUITests.RegressionTests testPushGardenOverMerge]' started.
+Test Case '-[SortelierUITests.RegressionTests testPushGardenOverMerge]' passed (14.270 seconds).
+Test Case '-[SortelierUITests.RegressionTests testRailScreens]' started.
+Test Case '-[SortelierUITests.RegressionTests testRailScreens]' passed (29.666 seconds).
+Test Case '-[SortelierUITests.RegressionTests testShopSections]' started.
+Test Case '-[SortelierUITests.RegressionTests testShopSections]' passed (25.318 seconds).
+Test Case '-[SortelierUITests.RegressionTests testVersion13Screens]' started.
+Test Case '-[SortelierUITests.RegressionTests testVersion13Screens]' passed (56.647 seconds).
+Test Case '-[SortelierUITests.RegressionTests testWinBadges]' started.
+Test Case '-[SortelierUITests.RegressionTests testWinBadges]' passed (34.363 seconds).
+Test Case '-[SortelierUITests.RegressionTests testWinRestart]' started.
+Test Case '-[SortelierUITests.RegressionTests testWinRestart]' passed (25.348 seconds).
+Test Suite 'RegressionTests' failed at 2026-12-03 11:20:28.976.
+Test Suite 'SortelierUITests.xctest' failed at 2026-12-03 11:20:28.977.
+Test Suite 'All tests' failed at 2026-12-03 11:20:28.977.
