@@ -11,7 +11,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 from iap import BUNDLE, LOCALES, call, errors, get_all, rel  # noqa: E402
-from store_upload import upload_file  # noqa: E402
+import urllib.request  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 ART = os.path.join(ROOT, "appstore", "gamecenter")
@@ -21,7 +21,8 @@ ALL_LOCALES = {"en": ["en-US", "en-GB"], "ru": ["ru"], **LOCALES}
 
 BOARDS = [("sortelier.stars", "Kitchen stars", "board_stars"), ("sortelier.market", "Market stars", "board_market")]
 KITCHENS = range(1, 11)
-MARKET = {100: 50, 300: 100, 600: 150}  # уровней -> очков; кухни по 50, всего 800 из 1000
+KITCHEN_POINTS = 50
+MARKET = {100: 80, 300: 100, 600: 100}  # уровней -> очков (не больше 100 за достижение); всего 780 из 1000
 
 
 def game_strings(lang):
@@ -38,7 +39,7 @@ def achievements():
             kitchen = game_strings(lang).get(f"biome.{b}.name") or en[f"biome.{b}.name"]
             t = L10N[lang]
             texts[lang] = (kitchen, t["kitchen_before"].format(kitchen), t["kitchen_after"].format(kitchen))
-        out.append((f"sortelier.kitchen{b}", f"Kitchen {b}", 50, f"kitchen{b}.png", texts))
+        out.append((f"sortelier.kitchen{b}", f"Kitchen {b}", KITCHEN_POINTS, f"kitchen{b}.png", texts))
     for n, points in MARKET.items():
         texts = {}
         for lang in ALL_LOCALES:
@@ -48,6 +49,44 @@ def achievements():
                            t["market_after"].format(n, game))
         out.append((f"sortelier.market{n}", f"Market {n}", points, f"market{n}.png", texts))
     return out
+
+
+IMG = "gameCenterAchievementImages"
+
+
+def upload_image(lid, path):
+    """Резерв, загрузка частей и подтверждение. У картинок Game Center нет sourceFileChecksum."""
+    data = open(path, "rb").read()
+    r = call("POST", f"/v1/{IMG}", {"data": {"type": IMG,
+             "attributes": {"fileName": os.path.basename(path), "fileSize": len(data)},
+             "relationships": {"gameCenterAchievementLocalization": rel("gameCenterAchievementLocalizations", lid)}}})
+    if not r:
+        return
+    for op in r["data"]["attributes"]["uploadOperations"]:
+        req = urllib.request.Request(op["url"], data=data[op["offset"]:op["offset"] + op["length"]], method=op["method"],
+                                     headers={h["name"]: h["value"] for h in op.get("requestHeaders", [])})
+        urllib.request.urlopen(req).read()
+    commit_image(r["data"]["id"])
+
+
+def commit_image(iid):
+    call("PATCH", f"/v1/{IMG}/{iid}", {"data": {"type": IMG, "id": iid, "attributes": {"uploaded": True}}})
+
+
+def ensure_image(lid, path):
+    """Картинки нет - загружаем; загружена, но не подтверждена - подтверждаем; сломана - заново."""
+    img = call("GET", f"/v1/gameCenterAchievementLocalizations/{lid}/gameCenterAchievementImage")
+    if img is None:
+        errors.pop()  # 404 - картинки еще нет
+    data = (img or {}).get("data")
+    if not data:
+        return upload_image(lid, path)
+    state = ((data["attributes"].get("assetDeliveryState") or {}).get("state")) or ""
+    if state == "AWAITING_UPLOAD":
+        commit_image(data["id"])
+    elif state == "FAILED":
+        call("DELETE", f"/v1/{IMG}/{data['id']}")
+        upload_image(lid, path)
 
 
 def ensure_detail(app):
@@ -119,13 +158,7 @@ def ensure_achievements(detail):
                     if not r:
                         continue
                     lid = r["data"]["id"]
-                img = call("GET", f"/v1/gameCenterAchievementLocalizations/{lid}/gameCenterAchievementImage")
-                if img and img.get("data"):
-                    continue
-                if img is None:
-                    errors.pop()  # 404 - картинки еще нет
-                upload_file("gameCenterAchievementImages", "gameCenterAchievementLocalization",
-                            "gameCenterAchievementLocalizations", lid, os.path.join(ART, image))
+                ensure_image(lid, os.path.join(ART, image))
 
 
 def main():
