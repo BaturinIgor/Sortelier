@@ -740,6 +740,7 @@ struct PopupCard<Content: View>: View {
                             close()
                         } label: { CloseGlyph(size: 38) }
                         .buttonStyle(PressScaleStyle())
+                        .accessibilityIdentifier("popup.close")
                         .offset(x: 12, y: -14)
                     }
                 }

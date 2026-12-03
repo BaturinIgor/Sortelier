@@ -1,2 +1,4 @@
-Novità della versione 1.2.2:
+Novità della 1.3:
+- Game Center: classifiche delle stelle delle cucine e del Mercato, obiettivi per ogni cucina
+- I progressi vengono salvati su iCloud: su un nuovo iPhone riprendi da dove avevi lasciato
 - Correzioni di bug e miglioramenti

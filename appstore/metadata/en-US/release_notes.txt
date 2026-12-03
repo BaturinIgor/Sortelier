@@ -1,2 +1,4 @@
-What's new in 1.2.2:
+What's new in 1.3:
+- Game Center: leaderboards for kitchen and Market Match stars, achievements for every kitchen
+- Your progress is now saved to iCloud: switch to a new iPhone and pick up where you left off
 - Bug fixes and improvements

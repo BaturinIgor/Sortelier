@@ -1038,6 +1038,17 @@ S.update({
  "dish.gyros": ("Gyros", "Гирос"),
  "dish.tzatziki": ("Tzatziki", "Дзадзики"),
  "dish.moussaka": ("Moussaka", "Мусака"),
+ "offer.starter.text": ("A one-time pack to get you started: coins, boosters and a chest at the best price", "Набор для хорошего старта: монеты, бустеры и сундук по лучшей цене, только один раз"),
+ "settings.gamecenter.hint": ("Leaderboards and achievements", "Рейтинги и достижения"),
+ "cloud.title": ("Progress in iCloud", "Прогресс в iCloud"),
+ "cloud.text": ("iCloud has a saved game that is further along than this one. Load it?", "В iCloud есть сохранение, где ты прошел дальше. Загрузить его?"),
+ "cloud.icloud": ("iCloud", "iCloud"),
+ "cloud.device": ("This iPhone", "Этот iPhone"),
+ "cloud.levels": ("Levels: {0}", "Уровней: {0}"),
+ "cloud.load": ("Load", "Загрузить"),
+ "cloud.keep": ("Keep this one", "Оставить этот"),
+ "cloud.loaded": ("Progress loaded", "Прогресс загружен"),
+ "cloud.failed": ("Couldn't load progress", "Не получилось загрузить прогресс"),
 })
 
 root = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))

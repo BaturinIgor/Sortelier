@@ -1,2 +1,4 @@
-Nowości w wersji 1.2.2:
+Nowości w wersji 1.3:
+- Game Center: rankingi gwiazdek kuchni i Targu, osiągnięcia za każdą kuchnię
+- Postęp zapisuje się w iCloud: na nowym iPhonie grasz dalej od tego samego miejsca
 - Poprawki błędów i ulepszenia

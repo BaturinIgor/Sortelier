@@ -27,6 +27,8 @@ struct SortelierApp: App {
                     Store.shared.start()
                     PlayerProgress.shared.ensureWelcomeStart()
                     Ads.shared.start()
+                    GameCenter.start()
+                    CloudSave.start()
                 }
         }
         .onChange(of: scenePhase) { phase in
@@ -113,6 +115,12 @@ struct RootView: View {
             if router.streak {
                 StreakPopup { router.streak = false }.zIndex(6)
             }
+            if router.starterOffer {
+                StarterOfferPopup { withAnimation(.easeOut(duration: 0.2)) { router.starterOffer = false } }.zIndex(7)
+            }
+            if let cloud = router.cloudOffer, !splash {
+                CloudRestorePopup(cloud: cloud) { router.cloudOffer = nil }.zIndex(8)
+            }
             if splash {
                 SplashView(hold: RootView.holdsSplash) {
                     splash = false
@@ -126,6 +134,8 @@ struct RootView: View {
             LevelHost(level: item.level, mode: item.mode, close: {
                 launch = nil
                 Audio.shared.setTrack(Biomes.music(PlayerProgress.shared.mapBiome))
+                // окно стартового набора - уже на карте, после того как уровень закрылся
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.9) { StarterOffer.check() }
             })
                 .statusBarHidden()
                 .environmentObject(PlayerProgress.shared)

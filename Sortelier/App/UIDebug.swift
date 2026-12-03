@@ -72,6 +72,11 @@ enum UIDebug {
         case "eventmap": router.tab = .events; router.eventsSection = .events
         default: router.tab = .map
         }
+        // окна 1.3: предложение стартового набора и прогресс из iCloud
+        if flag("uiStarterOffer") { router.starterOffer = true }
+        if flag("uiCloudOffer") {
+            router.cloudOffer = CloudSave.Summary(levels: 147, market: 62, stars: 512, playerId: "demo", savedAt: 0)
+        }
         if let raw = value("uiChest"), let kind = ChestKind(rawValue: raw) {
             DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
                 if PlayerProgress.shared.chestCount(kind) == 0 { PlayerProgress.shared.addChests([kind.rawValue: 1]) }

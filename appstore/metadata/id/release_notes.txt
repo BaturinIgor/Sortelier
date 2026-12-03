@@ -1,2 +1,4 @@
-Yang baru di versi 1.2.2:
+Yang baru di 1.3:
+- Game Center: papan peringkat bintang dapur dan Pasar, pencapaian untuk setiap dapur
+- Progres kini tersimpan di iCloud: di iPhone baru, lanjutkan dari tempat terakhir
 - Perbaikan bug dan peningkatan

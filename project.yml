@@ -21,7 +21,7 @@ packages:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "1.2.2"
+    MARKETING_VERSION: "1.3"
     CURRENT_PROJECT_VERSION: "1"
     TARGETED_DEVICE_FAMILY: "1"
     CODE_SIGN_STYLE: Manual
@@ -44,6 +44,12 @@ targets:
       # Модуль тот же: import FirebaseAnalytics.
       - package: Firebase
         product: FirebaseAnalyticsCore
+    # Game Center (таблицы и достижения) и iCloud key-value (копия прогресса). Подпись в CI сама включает их у App ID.
+    entitlements:
+      path: Sortelier/Sortelier.entitlements
+      properties:
+        com.apple.developer.game-center: true
+        com.apple.developer.ubiquity-kvstore-identifier: $(TeamIdentifierPrefix)$(CFBundleIdentifier)
     info:
       path: Sortelier/Info.plist
       properties:

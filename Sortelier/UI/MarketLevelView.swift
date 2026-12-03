@@ -608,6 +608,7 @@ struct MarketWinView: View {
         .onAppear {
             Audio.shared.play(.win, volume: 0.8)
             ReviewPrompt.noteWin(great: result.stars >= 3 || result.streak >= 3)
+            GameCenter.sync()
             for i in 1...max(1, result.stars) {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.35 + 0.3 * Double(i)) {
                     withAnimation(.spring(response: 0.35, dampingFraction: 0.45)) { shown = i }
