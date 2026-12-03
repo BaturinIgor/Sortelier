@@ -13,6 +13,11 @@ on:
       - "tools/appstore/gamecenter_l10n.json"
       - "appstore/gamecenter/**"
 
+# два запуска сразу создают одно и то же и мешают друг другу
+concurrency:
+  group: gamecenter
+  cancel-in-progress: false
+
 jobs:
   gamecenter:
     runs-on: ubuntu-latest

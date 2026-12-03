@@ -70,11 +70,11 @@ def upload_image(lid, path):
 
 
 def commit_image(iid):
-    call("PATCH", f"/v1/{IMG}/{iid}", {"data": {"type": IMG, "id": iid, "attributes": {"uploaded": True}}})
+    return call("PATCH", f"/v1/{IMG}/{iid}", {"data": {"type": IMG, "id": iid, "attributes": {"uploaded": True}}})
 
 
 def ensure_image(lid, path):
-    """Картинки нет - загружаем; загружена, но не подтверждена - подтверждаем; сломана - заново."""
+    """Картинки нет - загружаем; готова - пропускаем; застряла (не подтверждена или сломана) - удаляем и заново."""
     img = call("GET", f"/v1/gameCenterAchievementLocalizations/{lid}/gameCenterAchievementImage")
     if img is None:
         errors.pop()  # 404 - картинки еще нет
@@ -82,11 +82,15 @@ def ensure_image(lid, path):
     if not data:
         return upload_image(lid, path)
     state = ((data["attributes"].get("assetDeliveryState") or {}).get("state")) or ""
+    if state in ("COMPLETE", "UPLOAD_COMPLETE"):
+        return
+    if state == "AWAITING_UPLOAD" and commit_image(data["id"]):
+        return
     if state == "AWAITING_UPLOAD":
-        commit_image(data["id"])
-    elif state == "FAILED":
-        call("DELETE", f"/v1/{IMG}/{data['id']}")
-        upload_image(lid, path)
+        errors.pop()  # ASC не дает подтвердить старую загрузку: заменяем картинку
+    print("re-upload image", state, lid)
+    call("DELETE", f"/v1/{IMG}/{data['id']}")
+    upload_image(lid, path)
 
 
 def ensure_detail(app):
