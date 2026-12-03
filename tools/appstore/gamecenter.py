@@ -22,7 +22,7 @@ ALL_LOCALES = {"en": ["en-US", "en-GB"], "ru": ["ru"], **LOCALES}
 BOARDS = [("sortelier.stars", "Kitchen stars", "board_stars"), ("sortelier.market", "Market stars", "board_market")]
 KITCHENS = range(1, 11)
 KITCHEN_POINTS = 50
-MARKET = {100: 80, 300: 100, 600: 100}  # уровней -> очков (не больше 100 за достижение); всего 780 из 1000
+MARKET = {100: 50, 300: 100, 600: 100}  # уровней -> очков (не больше 100 за достижение); всего 750 из 1000
 
 
 def game_strings(lang):
