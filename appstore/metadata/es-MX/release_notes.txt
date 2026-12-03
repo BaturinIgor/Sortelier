@@ -1,2 +1,4 @@
-Novedades de la versión 1.2.2:
+Novedades de la 1.3:
+- Game Center: clasificaciones por estrellas de cocina y de Market Match, logros por cada cocina
+- Tu progreso se guarda en iCloud: en un iPhone nuevo sigues donde lo dejaste
 - Corrección de errores y mejoras

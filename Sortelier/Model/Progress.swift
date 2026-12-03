@@ -113,6 +113,7 @@ final class PlayerProgress: ObservableObject {
     /// Дождаться записи: при уходе приложения в фон.
     func flushSave() {
         Self.saveQueue.sync { writePending() }
+        CloudSave.push(data, force: true)
     }
 
     private static let saveQueue = DispatchQueue(label: "sortelier.save", qos: .utility)
@@ -126,6 +127,7 @@ final class PlayerProgress: ObservableObject {
         saveLock.unlock()
         guard let snapshot = snapshot, let raw = try? JSONEncoder().encode(snapshot) else { return }
         try? raw.write(to: Self.fileURL, options: .atomic)
+        CloudSave.push(snapshot)
     }
 
     // MARK: - Настройки

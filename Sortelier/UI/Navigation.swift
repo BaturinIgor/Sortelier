@@ -56,6 +56,10 @@ final class Router: ObservableObject {
     @Published var modalCount = 0
     /// Напоминание, по которому открыли игру: ждет, пока уйдет заставка.
     @Published var pendingPush: PushRoute?
+    /// В iCloud прогресс дальше, чем здесь: окно с вопросом, загрузить ли его.
+    @Published var cloudOffer: CloudSave.Summary?
+    /// Предложение стартового набора после первых побед.
+    @Published var starterOffer = false
 
     func open(_ tab: AppTab) {
         guard tab != self.tab else { return }

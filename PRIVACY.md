@@ -1,10 +1,12 @@
 # Sortelier: политика конфиденциальности
 
-Действует с 22 ноября 2026 года (версия 1.2). Вопросы и запросы по данным: dawnwell.app+sortelier@gmail.com
+Действует с 3 декабря 2026 года (версия 1.3). Вопросы и запросы по данным: dawnwell.app+sortelier@gmail.com
 
 ## Что хранит игра
 
-Прогресс (уровни, монеты, награды, настройки) хранится только на устройстве. Аккаунта в игре нет, имя, почту и контакты игра не спрашивает.
+Прогресс (уровни, монеты, награды, настройки) хранится на устройстве. С версии 1.3 его копия хранится и в вашем iCloud (хранилище iCloud Apple), чтобы прогресс можно было перенести на новый iPhone; к этой копии есть доступ только у вас, разработчик ее не получает. Аккаунта в игре нет, имя, почту и контакты игра не спрашивает.
+
+Если вы вошли в Game Center, игра отправляет туда звезды и пройденные кухни для таблиц и достижений. Game Center работает по политике конфиденциальности Apple, разработчик видит только то, что видно в таблицах.
 
 В настройках показан ID игрока: это случайный номер, созданный на устройстве. Укажите его в письме, если хотите что-то спросить о своих данных.
 
@@ -38,7 +40,7 @@ AdMob может получать технические данные устро
 
 ## Удаление данных
 
-Данные игры хранятся на устройстве и удаляются вместе с приложением. Рекламный идентификатор можно сбросить или запретить в настройках iOS: Конфиденциальность и безопасность → Отслеживание.
+Данные игры хранятся на устройстве и удаляются вместе с приложением. Копию в iCloud можно удалить в настройках iOS: [ваше имя] → iCloud → Управление хранилищем → Sortelier. Рекламный идентификатор можно сбросить или запретить в настройках iOS: Конфиденциальность и безопасность → Отслеживание.
 
 ## Изменения
 
@@ -48,11 +50,13 @@ AdMob может получать технические данные устро
 
 # Sortelier: privacy policy
 
-Effective November 22, 2026 (version 1.2). Questions and data requests: dawnwell.app+sortelier@gmail.com
+Effective December 3, 2026 (version 1.3). Questions and data requests: dawnwell.app+sortelier@gmail.com
 
 ## What the game stores
 
-Progress (levels, coins, rewards, settings) is stored only on your device. There is no account; the game does not ask for your name, email or contacts.
+Progress (levels, coins, rewards, settings) is stored on your device. Since version 1.3 a copy is also kept in your iCloud (Apple's iCloud storage) so you can move your progress to a new iPhone; only you can access this copy, the developer does not receive it. There is no account; the game does not ask for your name, email or contacts.
+
+If you are signed in to Game Center, the game sends your stars and completed kitchens there for leaderboards and achievements. Game Center is covered by Apple's privacy policy; the developer only sees what is shown on the leaderboards.
 
 Settings show a Player ID: a random number created on the device. Include it in your email if you have a question about your data.
 
@@ -86,7 +90,7 @@ The game is not directed at children under 13 and does not collect age data.
 
 ## Deleting data
 
-Game data lives on your device and is removed when you delete the app. You can reset or block the advertising identifier in iOS Settings: Privacy & Security → Tracking.
+Game data lives on your device and is removed when you delete the app. You can delete the iCloud copy in iOS Settings: [your name] → iCloud → Manage Storage → Sortelier. You can reset or block the advertising identifier in iOS Settings: Privacy & Security → Tracking.
 
 ## Changes
 

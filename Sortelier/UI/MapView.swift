@@ -841,6 +841,31 @@ struct SettingsScreen: View {
                 }
                 .buttonStyle(PressScaleStyle())
                 .accessibilityIdentifier("settings.feedback")
+                Button {
+                    Audio.shared.play(.button, volume: 0.6)
+                    GameCenter.open()
+                } label: {
+                    HStack(spacing: 12) {
+                        Image(systemName: "gamecontroller.fill")
+                            .font(.system(size: 20, weight: .bold))
+                            .foregroundColor(.white)
+                            .frame(width: 40, height: 40)
+                            .background(Circle().fill(Theme.green))
+                            .overlay(Circle().strokeBorder(ButtonPalette.green.dark, lineWidth: 2.5))
+                        VStack(alignment: .leading, spacing: 1) {
+                            Text("Game Center").font(Theme.rounded(19, .black)).foregroundColor(Theme.brown)
+                                .lineLimit(1)
+                            Text(lang.t("settings.gamecenter.hint")).font(Theme.rounded(13, .heavy)).foregroundColor(Theme.brownSoft)
+                                .lineLimit(2)
+                                .minimumScaleFactor(0.8)
+                        }
+                        Spacer(minLength: 4)
+                    }
+                    .padding(14)
+                    .background(PaperBackground(radius: 18))
+                }
+                .buttonStyle(PressScaleStyle())
+                .accessibilityIdentifier("settings.gamecenter")
                 HStack(spacing: 18) {
                     Link(lang.t("shop.privacy"), destination: Legal.privacy)
                     if Ads.shared.privacyOptionsRequired {

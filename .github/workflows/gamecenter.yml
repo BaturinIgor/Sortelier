@@ -1,0 +1,34 @@
+name: Game Center
+
+# Заводит Game Center в App Store Connect: таблицы и достижения с переводами и картинками (tools/appstore/gamecenter.py).
+# Нужны секреты ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8. Повторный запуск безопасен.
+on:
+  workflow_dispatch:
+  # пока workflow нет в main, запуск вручную недоступен: запускается при изменении скрипта в ветке
+  push:
+    branches: ["claude/**"]
+    paths:
+      - ".github/workflows/gamecenter.yml"
+      - "tools/appstore/gamecenter.py"
+      - "tools/appstore/gamecenter_l10n.json"
+      - "appstore/gamecenter/**"
+
+# два запуска сразу создают одно и то же и мешают друг другу
+concurrency:
+  group: gamecenter
+  cancel-in-progress: false
+
+jobs:
+  gamecenter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Leaderboards and achievements
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          pip install -q "pyjwt[crypto]"
+          python3 tools/appstore/gamecenter.py

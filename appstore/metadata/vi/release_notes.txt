@@ -1,2 +1,4 @@
-Có gì mới trong phiên bản 1.2.2:
+Có gì mới trong 1.3:
+- Game Center: bảng xếp hạng sao nhà bếp và Chợ, thành tích cho từng nhà bếp
+- Tiến trình được lưu trên iCloud: sang iPhone mới vẫn chơi tiếp từ chỗ cũ
 - Sửa lỗi và cải tiến

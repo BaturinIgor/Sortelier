@@ -77,6 +77,46 @@ final class RegressionTests: XCTestCase {
         XCTAssertTrue(ok)
     }
 
+    /// 1.3: кнопка Game Center в настройках, окно стартового набора (покупка в отладке бесплатная) и окно iCloud.
+    func testVersion13Screens() {
+        let settings = launch(["-uiScreen", "settings"])
+        let gc = settings.buttons["settings.gamecenter"]
+        let gcOk = gc.waitForExistence(timeout: 5) && gc.isHittable
+        shot(settings, "81_settings_gamecenter")
+        log("кнопка Game Center в настройках: \(gcOk ? "OK" : "FAIL")")
+        XCTAssertTrue(gcOk)
+        settings.terminate()
+
+        let offer = launch(["-uiScreen", "map", "-uiStarterOffer"])
+        let buy = offer.buttons["offer.starter.buy"]
+        let offerOk = buy.waitForExistence(timeout: 5)
+        shot(offer, "82_starter_offer")
+        log("окно стартового набора: \(offerOk ? "OK" : "FAIL")")
+        XCTAssertTrue(offerOk)
+        // покупку не жмем: симулятор берет товары из песочницы App Store и просит войти в аккаунт Apple
+        let priced = buy.label.contains("$") || buy.label.contains("₽") || buy.label.contains("€")
+        log("цена на кнопке: \(buy.label) \(priced ? "OK" : "FAIL")")
+        offer.buttons["popup.close"].tap()
+        sleep(1)
+        let offerClosed = !buy.exists
+        shot(offer, "83_starter_closed")
+        log("окно стартового набора закрывается крестиком: \(offerClosed ? "OK" : "FAIL")")
+        XCTAssertTrue(offerClosed)
+        offer.terminate()
+
+        let cloud = launch(["-uiScreen", "map", "-uiCloudOffer"])
+        let load = cloud.buttons["cloud.load"]
+        let cloudOk = load.waitForExistence(timeout: 5)
+        shot(cloud, "84_cloud_offer")
+        log("окно прогресса из iCloud: \(cloudOk ? "OK" : "FAIL")")
+        XCTAssertTrue(cloudOk)
+        element(cloud, "Оставить этот").tap()
+        sleep(1)
+        let closed = !load.exists
+        log("окно iCloud закрывается кнопкой «Оставить этот»: \(closed ? "OK" : "FAIL")")
+        XCTAssertTrue(closed)
+    }
+
     /// Кухни 6-10: первый уровень с новой механикой показывает свое интро, после него открывается поле.
     func testNewKitchens() {
         let intros = [(151, "Домашний тофу"), (182, "Манго-ласси"), (211, "Кимчи"), (242, "апельсиновый сок"), (271, "Спанакопита")]

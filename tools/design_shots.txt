@@ -56,3 +56,5 @@
 53-push-daily -uiLang ru -uiPush challenges
 54-push-streak -uiLang ru -uiPush streak
 55-push-garden -uiLang ru -uiPush garden
+56-starter-offer -uiLang ru -uiScreen map -uiStarterOffer
+57-cloud-offer -uiLang ru -uiScreen map -uiCloudOffer

@@ -1,2 +1,4 @@
-Neu in 1.2.2:
+Neu in 1.3:
+- Game Center: Bestenlisten für Küchen- und Markt-Match-Sterne, Erfolge für jede Küche
+- Dein Fortschritt wird in iCloud gesichert: Auf einem neuen iPhone spielst du dort weiter, wo du aufgehört hast
 - Fehlerbehebungen und Verbesserungen
