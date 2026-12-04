@@ -64,16 +64,17 @@ struct RootView: View {
         ZStack(alignment: .bottom) {
             ZStack {
                 switch router.tab {
-                case .map: MapView(play: play)
-                case .shop: ShopScreen()
-                case .events: EventsHub(play: play)
-                case .album: AlbumScreen()
-                case .kitchen: KitchenHub()
+                case .map: MapView(play: play).onAppear { Analytics.screen("map") }
+                case .shop: ShopScreen().onAppear { Analytics.screen("shop") }
+                case .events: EventsHub(play: play).onAppear { Analytics.screen("events") }
+                case .album: AlbumScreen().onAppear { Analytics.screen("album") }
+                case .kitchen: KitchenHub().onAppear { Analytics.screen("kitchen") }
                 }
             }
             .transition(.opacity)
             .fullScreenCover(isPresented: $router.merge) {
                 MergeView(close: { router.merge = false })
+                    .onAppear { Analytics.screen("pantry") }
                     .statusBarHidden()
                     .environmentObject(PlayerProgress.shared)
                     .environmentObject(Lang.shared).environment(\.layoutDirection, Lang.shared.direction)
@@ -81,6 +82,7 @@ struct RootView: View {
             Color.clear
                 .fullScreenCover(isPresented: $router.market) {
                     MarketMapView(close: { router.market = false })
+                        .onAppear { Analytics.screen("market") }
                         .statusBarHidden()
                         .environmentObject(PlayerProgress.shared)
                         .environmentObject(Lang.shared).environment(\.layoutDirection, Lang.shared.direction)
@@ -88,6 +90,7 @@ struct RootView: View {
             Color.clear
                 .fullScreenCover(isPresented: $router.recipe) {
                     BigRecipeView(close: { router.recipe = false })
+                        .onAppear { Analytics.screen("big_recipe") }
                         .statusBarHidden()
                         .environmentObject(PlayerProgress.shared)
                         .environmentObject(Lang.shared).environment(\.layoutDirection, Lang.shared.direction)
@@ -95,6 +98,7 @@ struct RootView: View {
             Color.clear
                 .fullScreenCover(isPresented: $router.garden) {
                     GardenView(close: { router.garden = false })
+                        .onAppear { Analytics.screen("garden") }
                         .statusBarHidden()
                         .environmentObject(PlayerProgress.shared)
                         .environmentObject(Lang.shared).environment(\.layoutDirection, Lang.shared.direction)
@@ -105,6 +109,7 @@ struct RootView: View {
             }
             if router.settings {
                 SettingsScreen()
+                    .onAppear { Analytics.screen("settings") }
                     .transition(.move(edge: .trailing))
                     .zIndex(5)
             }

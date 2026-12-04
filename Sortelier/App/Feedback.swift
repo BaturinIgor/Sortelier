@@ -48,7 +48,11 @@ enum Support {
         Analytics.log("feedback_open")
         guard let url = parts.url else { return copyFallback() }
         UIApplication.shared.open(url, options: [:]) { opened in
-            if !opened { copyFallback() }
+            if opened {
+                Analytics.feedbackSent(channel: "mailto")
+            } else {
+                copyFallback()
+            }
         }
     }
 
