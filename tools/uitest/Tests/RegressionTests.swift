@@ -69,6 +69,9 @@ final class RegressionTests: XCTestCase {
         // вопрос ATT на чистой установке
         let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
         if springboard.alerts.firstMatch.waitForExistence(timeout: 6) { springboard.alerts.firstMatch.buttons.firstMatch.tap() }
+        // форма согласия Google (UMP) на чистой установке перекрывает карту: отказываемся
+        let deny = app.buttons.matching(NSPredicate(format: "label IN %@", ["Do not consent", "Не давать согласия", "Не соглашаться"])).firstMatch
+        if deny.waitForExistence(timeout: 10) { deny.tap() }
         sleep(3)
         let current = app.buttons["map.current"]
         let ok = current.waitForExistence(timeout: 5) && current.isHittable
