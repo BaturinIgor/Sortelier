@@ -264,4 +264,22 @@ final class RegressionTests: XCTestCase {
         shot(app, "79_settings_feedback")
         check(app, "Написать нам", "кнопка Написать нам в настройках")
     }
+
+    /// 1.3.1: вопрос "Откуда ты знаешь о Sortelier?" - варианты с Threads и Bluesky, ответ закрывает окно.
+    func testAcquisitionQuestion() {
+        let app = launch(["-uiScreen", "map", "-uiAcquisition"])
+        // окно ждет, пока уйдет заставка: на загруженном Mac она бывает дольше 10 секунд
+        let shown = element(app, "Откуда ты знаешь о Sortelier").waitForExistence(timeout: 25)
+        log("окно вопроса: \(shown ? "OK" : "FAIL")")
+        shot(app, "80_acquisition")
+        for name in ["Threads", "Bluesky", "YouTube", "TikTok", "Instagram"] {
+            XCTAssertTrue(app.buttons[name].waitForExistence(timeout: 3), "нет варианта \(name)")
+        }
+        app.buttons["acq.threads"].tap()
+        sleep(1)
+        let gone = !element(app, "Откуда ты знаешь о Sortelier").exists
+        log("окно закрылось после ответа: \(gone ? "OK" : "FAIL")")
+        XCTAssertTrue(gone)
+        shot(app, "81_acquisition_answered")
+    }
 }

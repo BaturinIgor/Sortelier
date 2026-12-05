@@ -6,6 +6,7 @@ import SwiftUI
 /// -uiChest gold (открытие сундука, с -uiChestTaps 3 и -uiChestAll).
 /// -uiSplash (заставка не уходит), -uiPush garden (как будто игру открыли нажатием на напоминание).
 /// -uiNewbie (мини-игры еще закрыты), -uiUnlockNews (окно "Открыто!" на карте).
+/// -uiAcquisition (вопрос "Откуда ты знаешь о Sortelier?").
 /// -uiWin (уровень из -uiLevel сразу пройден: окно победы), -uiM3Win (то же для "Продуктового ряда").
 enum UIDebug {
     static var args: [String] { ProcessInfo.processInfo.arguments }
@@ -74,6 +75,8 @@ enum UIDebug {
         }
         // окна 1.3: предложение стартового набора и прогресс из iCloud
         if flag("uiStarterOffer") { router.starterOffer = true }
+        // 1.3.1: вопрос "Откуда ты знаешь о Sortelier?"
+        if flag("uiAcquisition") { router.acquisition = true }
         if flag("uiCloudOffer") {
             router.cloudOffer = CloudSave.Summary(levels: 147, market: 62, stars: 512, playerId: "demo", savedAt: 0)
         }

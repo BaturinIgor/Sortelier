@@ -110,6 +110,7 @@ enum ReviewPrompt {
                 .compactMap({ $0 as? UIWindowScene })
                 .first(where: { $0.activationState == .foregroundActive }) else { return }
             Analytics.log("review_prompt", ["wins": defaults.integer(forKey: Key.wins)])
+            Analytics.log("review_prompt_shown")
             SKStoreReviewController.requestReview(in: scene)
         }
     }

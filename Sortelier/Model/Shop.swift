@@ -131,6 +131,7 @@ final class Store: ObservableObject {
 
     func buy(_ item: ShopItem) async -> Outcome {
         Analytics.log("purchase_start", ["item": item.rawValue])
+        Analytics.log("purchase_started", ["product_id": item.productId])
         guard let product = products[item.productId] else {
             guard Store.testMode else { return .unavailable }
             let granted = await MainActor.run { PlayerProgress.shared.deliver(item, transaction: nil, vipUntil: nil) }
@@ -143,7 +144,7 @@ final class Store: ObservableObject {
             switch try await product.purchase() {
             case let .success(verification):
                 guard case let .verified(transaction) = verification else {
-                    Analytics.log("purchase_failed", ["item": item.rawValue, "reason": "unverified"])
+                    Analytics.log("purchase_failed", ["item": item.rawValue, "reason": "unverified", "product_id": item.productId, "error": "unverified"])
                     return .failed
                 }
                 let granted = await deliver(transaction)
@@ -153,6 +154,7 @@ final class Store: ObservableObject {
                 return .done(granted)
             case .userCancelled:
                 Analytics.log("purchase_cancel", ["item": item.rawValue])
+                Analytics.log("purchase_cancelled", ["product_id": item.productId])
                 return .cancelled
             case .pending:
                 return .pending
@@ -160,7 +162,8 @@ final class Store: ObservableObject {
                 return .failed
             }
         } catch {
-            Analytics.log("purchase_failed", ["item": item.rawValue, "reason": error.localizedDescription])
+            Analytics.log("purchase_failed", ["item": item.rawValue, "reason": error.localizedDescription,
+                                              "product_id": item.productId, "error": String(describing: type(of: error))])
             return .failed
         }
     }
@@ -207,6 +210,7 @@ final class Store: ObservableObject {
             return false
         }
         await refreshEntitlements()
+        Analytics.log("purchase_restored")
         return true
     }
 }

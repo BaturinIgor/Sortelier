@@ -49,6 +49,7 @@ enum Analytics {
             refreshUser()
         }
         log("app_open")
+        noteInstall()
         // экран мог появиться раньше, чем настроился Firebase
         if let name = pendingScreen {
             pendingScreen = nil
@@ -186,6 +187,24 @@ enum Analytics {
     /// Отзыв действительно ушел к отправке: channel - mailto (письмо открылось в почте).
     static func feedbackSent(channel: String) {
         log("feedback_sent", ["channel": channel])
+    }
+
+    /// Ответ на "Откуда ты знаешь о Sortelier?": событие и свойство игрока acquisition_source
+    /// (значения как в каталоге DevDash: app_store, youtube, tiktok, instagram, threads, bluesky, reddit, facebook, friend, other).
+    static func acquisition(_ source: String) {
+        log("acquisition_source", ["source": source])
+        guard configured else { return }
+        FirebaseAnalytics.Analytics.setUserProperty(source, forName: "acquisition_source")
+    }
+
+    private static let installedKey = "analytics.installed"
+
+    /// app_installed из общего минимума: один раз, на первом запуске. Тем, кто обновился с прогрессом, не шлем.
+    private static func noteInstall() {
+        let defaults = UserDefaults.standard
+        guard configured, !defaults.bool(forKey: installedKey) else { return }
+        defaults.set(true, forKey: installedKey)
+        if !PlayerProgress.shared.isPassed(1) { log("app_installed") }
     }
 
     /// Получены монеты. source - откуда: level_win, market_win, double_coins, chest, purchase...

@@ -22,6 +22,7 @@ struct SortelierApp: App {
                 .statusBarHidden()
                 .onAppear {
                     Analytics.start()
+                    Acquisition.noteLaunch()
                     RemoteConfig.shared.refresh(force: true)
                     Audio.shared.start()
                     Store.shared.start()
@@ -123,6 +124,9 @@ struct RootView: View {
             if router.starterOffer {
                 StarterOfferPopup { withAnimation(.easeOut(duration: 0.2)) { router.starterOffer = false } }.zIndex(7)
             }
+            if router.acquisition && !splash {
+                AcquisitionPopup { withAnimation(.easeOut(duration: 0.2)) { router.acquisition = false } }.zIndex(7)
+            }
             if let cloud = router.cloudOffer, !splash {
                 CloudRestorePopup(cloud: cloud) { router.cloudOffer = nil }.zIndex(8)
             }
@@ -140,7 +144,11 @@ struct RootView: View {
                 launch = nil
                 Audio.shared.setTrack(Biomes.music(PlayerProgress.shared.mapBiome))
                 // окно стартового набора - уже на карте, после того как уровень закрылся
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.9) { StarterOffer.check() }
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.9) {
+                    StarterOffer.check()
+                    // вопрос "Откуда ты знаешь о Sortelier?" - только если окно набора не открылось
+                    Acquisition.check()
+                }
             })
                 .statusBarHidden()
                 .environmentObject(PlayerProgress.shared)

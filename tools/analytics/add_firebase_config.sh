@@ -42,4 +42,11 @@ BUNDLE_ID="$(/usr/libexec/PlistBuddy -c "Print :BUNDLE_ID" "$DEST")"
 if [ -n "$EXPECTED_ID" ] && [ "$BUNDLE_ID" != "$EXPECTED_ID" ]; then
   skip "GoogleService-Info.plist выписан на $BUNDLE_ID, а приложение собирается как $EXPECTED_ID."
 fi
-echo "Firebase Analytics подключён ($BUNDLE_ID)."
+# С 1.3.1 у Sortelier свой проект Firebase (devdash/docs/firebase-split.md). Старый plist не ломает сборку,
+# но события ушли бы в общий проект, поэтому предупреждаем: обнови секрет GOOGLE_SERVICE_INFO_PLIST.
+EXPECTED_PROJECT="sortelier-dawnwell"
+PROJECT_ID="$(/usr/libexec/PlistBuddy -c "Print :PROJECT_ID" "$DEST")"
+if [ "$PROJECT_ID" != "$EXPECTED_PROJECT" ]; then
+  echo "::warning::GoogleService-Info.plist из проекта $PROJECT_ID, а не $EXPECTED_PROJECT. Обнови секрет GOOGLE_SERVICE_INFO_PLIST из tools/firebase-split/."
+fi
+echo "Firebase Analytics подключён ($BUNDLE_ID, проект $PROJECT_ID)."

@@ -914,6 +914,13 @@ S.update({
  "settings.feedback.hint": ("Bugs, ideas, questions about purchases", "Ошибки, идеи, вопросы о покупках"),
  "feedback.subject": ("Sortelier: feedback", "Sortelier: обратная связь"),
  "feedback.noMail": ("Mail isn't set up on this device. Our address {0} is copied", "Почта на устройстве не настроена. Адрес {0} скопирован"),
+ "acq.title": ("Where did you hear about Sortelier?", "Откуда ты знаешь о Sortelier?"),
+ "acq.text": ("Optional. It helps a one-person team know where to tell people about the game.", "Необязательно. Так разработчику-одиночке проще понять, где рассказывать об игре."),
+ "acq.appStore": ("App Store search", "Поиск в App Store"),
+ "acq.friend": ("Friends or family", "Друзья или семья"),
+ "acq.other": ("Somewhere else", "Где-то еще"),
+ "acq.skip": ("Not now", "Не сейчас"),
+ "acq.thanks": ("Thanks for the answer!", "Спасибо за ответ!"),
 })
 
 
