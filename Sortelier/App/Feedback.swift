@@ -48,7 +48,11 @@ enum Support {
         Analytics.log("feedback_open")
         guard let url = parts.url else { return copyFallback() }
         UIApplication.shared.open(url, options: [:]) { opened in
-            if !opened { copyFallback() }
+            if opened {
+                Analytics.feedbackSent(channel: "mailto")
+            } else {
+                copyFallback()
+            }
         }
     }
 
@@ -106,6 +110,7 @@ enum ReviewPrompt {
                 .compactMap({ $0 as? UIWindowScene })
                 .first(where: { $0.activationState == .foregroundActive }) else { return }
             Analytics.log("review_prompt", ["wins": defaults.integer(forKey: Key.wins)])
+            Analytics.log("review_prompt_shown")
             SKStoreReviewController.requestReview(in: scene)
         }
     }

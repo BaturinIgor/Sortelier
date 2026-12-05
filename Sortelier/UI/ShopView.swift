@@ -61,8 +61,10 @@ struct ShopScreen: View {
         }
         .onAppear {
             Analytics.log("shop_open", ["section": section.rawValue])
+            Analytics.log("paywall_shown", ["placement": "shop_" + section.rawValue])
             progress.markShopSeen()
         }
+        .onDisappear { Analytics.log("paywall_closed", ["placement": "shop"]) }
     }
 
     // MARK: - Разделы

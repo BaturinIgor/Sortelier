@@ -22,6 +22,7 @@ struct SortelierApp: App {
                 .statusBarHidden()
                 .onAppear {
                     Analytics.start()
+                    Acquisition.noteLaunch()
                     RemoteConfig.shared.refresh(force: true)
                     Audio.shared.start()
                     Store.shared.start()
@@ -64,16 +65,17 @@ struct RootView: View {
         ZStack(alignment: .bottom) {
             ZStack {
                 switch router.tab {
-                case .map: MapView(play: play)
-                case .shop: ShopScreen()
-                case .events: EventsHub(play: play)
-                case .album: AlbumScreen()
-                case .kitchen: KitchenHub()
+                case .map: MapView(play: play).onAppear { Analytics.screen("map") }
+                case .shop: ShopScreen().onAppear { Analytics.screen("shop") }
+                case .events: EventsHub(play: play).onAppear { Analytics.screen("events") }
+                case .album: AlbumScreen().onAppear { Analytics.screen("album") }
+                case .kitchen: KitchenHub().onAppear { Analytics.screen("kitchen") }
                 }
             }
             .transition(.opacity)
             .fullScreenCover(isPresented: $router.merge) {
                 MergeView(close: { router.merge = false })
+                    .onAppear { Analytics.screen("pantry") }
                     .statusBarHidden()
                     .environmentObject(PlayerProgress.shared)
                     .environmentObject(Lang.shared).environment(\.layoutDirection, Lang.shared.direction)
@@ -81,6 +83,7 @@ struct RootView: View {
             Color.clear
                 .fullScreenCover(isPresented: $router.market) {
                     MarketMapView(close: { router.market = false })
+                        .onAppear { Analytics.screen("market") }
                         .statusBarHidden()
                         .environmentObject(PlayerProgress.shared)
                         .environmentObject(Lang.shared).environment(\.layoutDirection, Lang.shared.direction)
@@ -88,6 +91,7 @@ struct RootView: View {
             Color.clear
                 .fullScreenCover(isPresented: $router.recipe) {
                     BigRecipeView(close: { router.recipe = false })
+                        .onAppear { Analytics.screen("big_recipe") }
                         .statusBarHidden()
                         .environmentObject(PlayerProgress.shared)
                         .environmentObject(Lang.shared).environment(\.layoutDirection, Lang.shared.direction)
@@ -95,6 +99,7 @@ struct RootView: View {
             Color.clear
                 .fullScreenCover(isPresented: $router.garden) {
                     GardenView(close: { router.garden = false })
+                        .onAppear { Analytics.screen("garden") }
                         .statusBarHidden()
                         .environmentObject(PlayerProgress.shared)
                         .environmentObject(Lang.shared).environment(\.layoutDirection, Lang.shared.direction)
@@ -105,6 +110,7 @@ struct RootView: View {
             }
             if router.settings {
                 SettingsScreen()
+                    .onAppear { Analytics.screen("settings") }
                     .transition(.move(edge: .trailing))
                     .zIndex(5)
             }
@@ -117,6 +123,9 @@ struct RootView: View {
             }
             if router.starterOffer {
                 StarterOfferPopup { withAnimation(.easeOut(duration: 0.2)) { router.starterOffer = false } }.zIndex(7)
+            }
+            if router.acquisition && !splash {
+                AcquisitionPopup { withAnimation(.easeOut(duration: 0.2)) { router.acquisition = false } }.zIndex(7)
             }
             if let cloud = router.cloudOffer, !splash {
                 CloudRestorePopup(cloud: cloud) { router.cloudOffer = nil }.zIndex(8)
@@ -135,7 +144,11 @@ struct RootView: View {
                 launch = nil
                 Audio.shared.setTrack(Biomes.music(PlayerProgress.shared.mapBiome))
                 // окно стартового набора - уже на карте, после того как уровень закрылся
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.9) { StarterOffer.check() }
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.9) {
+                    StarterOffer.check()
+                    // вопрос "Откуда ты знаешь о Sortelier?" - только если окно набора не открылось
+                    Acquisition.check()
+                }
             })
                 .statusBarHidden()
                 .environmentObject(PlayerProgress.shared)

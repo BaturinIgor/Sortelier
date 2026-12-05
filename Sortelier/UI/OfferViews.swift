@@ -26,6 +26,7 @@ enum StarterOffer {
         defaults.set(shown + 1, forKey: shownKey)
         defaults.set(Date(), forKey: lastKey)
         Analytics.log("starter_offer", ["n": shown + 1, "level": progress.currentLevel])
+        Analytics.log("paywall_shown", ["placement": "starter_offer", "product_id": ShopItem.starter.productId])
         withAnimation(.easeOut(duration: 0.2)) { Router.shared.starterOffer = true }
     }
 }
@@ -79,6 +80,7 @@ struct StarterOfferPopup: View {
             Audio.shared.play(.chest)
             withAnimation(.spring(response: 0.45, dampingFraction: 0.55)) { shown = true }
         }
+        .onDisappear { Analytics.log("paywall_closed", ["placement": "starter_offer", "product_id": ShopItem.starter.productId]) }
     }
 
     private func buy() {

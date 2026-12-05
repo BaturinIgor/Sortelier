@@ -1,4 +1,3 @@
-Nowości w wersji 1.3:
-- Game Center: rankingi gwiazdek kuchni i Targu, osiągnięcia za każdą kuchnię
-- Postęp zapisuje się w iCloud: na nowym iPhonie grasz dalej od tego samego miejsca
+Nowości w 1.3.1:
+- Jedno krótkie, opcjonalne pytanie: skąd wiesz o Sortelier? Twoja odpowiedź pomoże nam opowiedzieć o grze większej liczbie osób
 - Poprawki błędów i ulepszenia

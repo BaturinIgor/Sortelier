@@ -1,4 +1,3 @@
-Nouveautés de la 1.3 :
-- Game Center : classements des étoiles des cuisines et du Marché, succès pour chaque cuisine
-- Ta progression est sauvegardée dans iCloud : sur un nouvel iPhone, reprends là où tu t'étais arrêté
+Nouveautés de la 1.3.1 :
+- Une petite question facultative : où as-tu entendu parler de Sortelier ? Ta réponse nous aide à faire connaître le jeu
 - Corrections de bugs et améliorations

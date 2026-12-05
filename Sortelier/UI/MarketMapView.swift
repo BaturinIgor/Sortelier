@@ -107,12 +107,14 @@ struct MarketMapView: View {
                     DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { popup = next }
                 }
             }
+            .onAppear { Analytics.screen("market_level") }
             .statusBarHidden()
             .environmentObject(PlayerProgress.shared)
             .environmentObject(Lang.shared).environment(\.layoutDirection, Lang.shared.direction)
         }
         .fullScreenCover(isPresented: $recipe) {
             BigRecipeView(close: { recipe = false })
+                .onAppear { Analytics.screen("big_recipe") }
                 .statusBarHidden()
                 .environmentObject(PlayerProgress.shared)
                 .environmentObject(Lang.shared).environment(\.layoutDirection, Lang.shared.direction)

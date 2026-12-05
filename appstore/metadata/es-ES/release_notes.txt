@@ -1,4 +1,3 @@
-Novedades de la 1.3:
-- Game Center: clasificaciones por estrellas de cocina y de Market Match, logros por cada cocina
-- Tu progreso se guarda en iCloud: en un iPhone nuevo sigues donde lo dejaste
+Novedades de la 1.3.1:
+- Una pregunta breve y opcional: ¿dónde conociste Sortelier? Tu respuesta nos ayuda a darlo a conocer a más gente
 - Corrección de errores y mejoras

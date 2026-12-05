@@ -60,6 +60,8 @@ final class Router: ObservableObject {
     @Published var cloudOffer: CloudSave.Summary?
     /// Предложение стартового набора после первых побед.
     @Published var starterOffer = false
+    /// 1.3.1: вопрос "Откуда ты знаешь о Sortelier?" (один раз).
+    @Published var acquisition = false
 
     func open(_ tab: AppTab) {
         guard tab != self.tab else { return }

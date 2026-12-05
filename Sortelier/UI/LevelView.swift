@@ -21,6 +21,7 @@ struct LevelHost: View {
             token = UUID()
         }, close: close)
         .id(token)
+        .onAppear { Analytics.screen("level") }
     }
 }
 
@@ -239,6 +240,7 @@ struct LevelContent: View {
             })
         } else if showIntro, let intro = session.level.intro {
             IntroView(kind: intro) {
+                if !progress.seenIntro(intro) { Analytics.introSeen(intro) }
                 progress.markIntro(intro)
                 showIntro = false
             }
