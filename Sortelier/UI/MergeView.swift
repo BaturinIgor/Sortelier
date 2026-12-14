@@ -21,7 +21,11 @@ struct MergeView: View {
     /// Что показать внизу: предмет на доске (с номером клетки) или нужное для заказа.
     @State private var focus: Focus?
     @State private var granted: Granted?
+    #if DEBUG
+    @State private var showEnergy = UIDebug.flag("uiEnergy")
+    #else
     @State private var showEnergy = false
+    #endif
 
     enum Focus: Equatable {
         case cell(Int, MergeItem)
@@ -128,19 +132,21 @@ struct MergeView: View {
                 .multilineTextAlignment(.center)
                 .lineLimit(3)
                 .minimumScaleFactor(0.8)
-            Button {
-                Ads.shared.showRewarded(placement: "merge_supply") { ok in
-                    guard ok else { return }
-                    let added = model.game.addSupply()
-                    if added == 0 { Toast.error(lang.t("merge.full")) } else { Audio.shared.play(.chest) }
+            if progress.adButtonsVisible {
+                Button {
+                    Ads.shared.showRewarded(placement: "merge_supply") { ok in
+                        guard ok else { return }
+                        let added = model.game.addSupply()
+                        if added == 0 { Toast.error(lang.t("merge.full")) } else { Audio.shared.play(.chest) }
+                    }
+                } label: {
+                    HStack(spacing: 6) {
+                        AdIcon()
+                        Text(lang.t("merge.supply", MergeBalance.supplyItems))
+                    }
                 }
-            } label: {
-                HStack(spacing: 6) {
-                    AdIcon()
-                    Text(lang.t("merge.supply", MergeBalance.supplyItems))
-                }
+                .buttonStyle(GameButtonStyle(palette: .green, height: 36, fontSize: 15, fullWidth: false, radius: 12))
             }
-            .buttonStyle(GameButtonStyle(palette: .green, height: 36, fontSize: 15, fullWidth: false, radius: 12))
         }
     }
 
@@ -318,15 +324,17 @@ struct EnergyPopup: View {
                         .foregroundColor(Theme.brownSoft)
                         .multilineTextAlignment(.center)
                         .fixedSize(horizontal: false, vertical: true)
-                    Button {
-                        Ads.shared.showRewarded(placement: "energy") { ok in
-                            if ok { progress.addMergeEnergy(MergeBalance.adEnergy) }
+                    if progress.adButtonsVisible {
+                        Button {
+                            Ads.shared.showRewarded(placement: "energy") { ok in
+                                if ok { progress.addMergeEnergy(MergeBalance.adEnergy) }
+                            }
+                        } label: {
+                            HStack(spacing: 6) { AdIcon(); Text(lang.t("merge.energy.ad", MergeBalance.adEnergy)) }
                         }
-                    } label: {
-                        HStack(spacing: 6) { AdIcon(); Text(lang.t("merge.energy.ad", MergeBalance.adEnergy)) }
+                        .buttonStyle(GameButtonStyle(palette: .green))
+                        AdsLeftLabel()
                     }
-                    .buttonStyle(GameButtonStyle(palette: .green))
-                    AdsLeftLabel()
                     Button {
                         if !progress.buyEnergy() { Toast.error(lang.t("common.nocoins")) }
                     } label: {

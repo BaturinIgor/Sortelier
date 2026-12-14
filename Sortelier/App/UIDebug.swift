@@ -24,6 +24,8 @@ enum UIDebug {
     static func prepare() {
         if let code = value("uiLang") { Lang.shared.set(code) }
         if demo { PlayerProgress.shared.debugFillDemo() }
+        // как у игрока без рекламы: кнопки роликов скрыты (проверка раскладки экранов)
+        if flag("uiNoAds") { PlayerProgress.shared.adsUnavailable = true }
     }
 
     /// Уровень сразу после запуска: -uiLevel 96 (карта) или -uiEvent halloween:4 (уровень ивента).

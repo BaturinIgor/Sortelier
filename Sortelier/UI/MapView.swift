@@ -742,15 +742,17 @@ struct LivesPopup: View {
                             HStack(spacing: 6) { Text(lang.t("lives.refill")); CoinIcon(size: 24); Text("\(Balance.livesRefillPrice)") }
                         }
                         .buttonStyle(GameButtonStyle(palette: .orange))
-                        Button {
-                            Ads.shared.showRewarded(placement: "life") { ok in
-                                if ok { progress.addLife() }
+                        if progress.adButtonsVisible {
+                            Button {
+                                Ads.shared.showRewarded(placement: "life") { ok in
+                                    if ok { progress.addLife() }
+                                }
+                            } label: {
+                                HStack(spacing: 6) { AdIcon(); Text(lang.t("lives.ad")) }
                             }
-                        } label: {
-                            HStack(spacing: 6) { AdIcon(); Text(lang.t("lives.ad")) }
+                            .buttonStyle(GameButtonStyle(palette: .green))
+                            AdsLeftLabel()
                         }
-                        .buttonStyle(GameButtonStyle(palette: .green))
-                        AdsLeftLabel()
                     }
                     if !progress.unlimitedLives {
                         Button {

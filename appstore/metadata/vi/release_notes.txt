@@ -1,3 +1,4 @@
-Có gì mới trong 1.3.1:
-- Một câu hỏi ngắn, không bắt buộc: bạn biết Sortelier từ đâu? Câu trả lời giúp chúng tôi giới thiệu trò chơi đến nhiều người hơn
+Có gì mới trong 1.3.2:
+- Khi không có video nhận thưởng, các nút liên quan giờ được ẩn thay vì bấm không có gì xảy ra
+- Sửa nút bị cắt ở màn hình «Bí nước» trong một số ngôn ngữ
 - Sửa lỗi và cải thiện

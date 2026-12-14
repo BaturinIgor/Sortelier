@@ -25,7 +25,9 @@ LOCALES = {
     "it": ["it"], "tr": ["tr"], "pl": ["pl"], "id": ["id"], "vi": ["vi"], "th": ["th"], "hi": ["hi"], "ar": ["ar-SA"],
     "ja": ["ja"], "ko": ["ko"], "zh-Hans": ["zh-Hans"], "zh-Hant": ["zh-Hant"],
 }
-SHOTS = ["recipes", "customers", "market", "workshop", "kitchens", "events", "twists", "collect"]
+# порядок важен: в поиске видны первые три кадра, поэтому в них три разные игры (сортировка, "3 в ряд", мастерская),
+# а похожие на первый кадр "гости" идут четвертыми
+SHOTS = ["recipes", "market", "workshop", "customers", "kitchens", "collect", "events", "twists"]
 
 # фон кадра: градиент сверху вниз и продукты-украшения вокруг подписи
 STYLE = {

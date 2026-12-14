@@ -75,7 +75,8 @@ struct RootView: View {
             .transition(.opacity)
             .fullScreenCover(isPresented: $router.merge) {
                 MergeView(close: { router.merge = false })
-                    .onAppear { Analytics.screen("pantry") }
+                    .onAppear { Analytics.minigameOpen("pantry") }
+                    .onDisappear { Analytics.minigameClose("pantry") }
                     .statusBarHidden()
                     .environmentObject(PlayerProgress.shared)
                     .environmentObject(Lang.shared).environment(\.layoutDirection, Lang.shared.direction)
@@ -83,7 +84,8 @@ struct RootView: View {
             Color.clear
                 .fullScreenCover(isPresented: $router.market) {
                     MarketMapView(close: { router.market = false })
-                        .onAppear { Analytics.screen("market") }
+                        .onAppear { Analytics.minigameOpen("market") }
+                    .onDisappear { Analytics.minigameClose("market") }
                         .statusBarHidden()
                         .environmentObject(PlayerProgress.shared)
                         .environmentObject(Lang.shared).environment(\.layoutDirection, Lang.shared.direction)
@@ -91,7 +93,8 @@ struct RootView: View {
             Color.clear
                 .fullScreenCover(isPresented: $router.recipe) {
                     BigRecipeView(close: { router.recipe = false })
-                        .onAppear { Analytics.screen("big_recipe") }
+                        .onAppear { Analytics.minigameOpen("big_recipe") }
+                    .onDisappear { Analytics.minigameClose("big_recipe") }
                         .statusBarHidden()
                         .environmentObject(PlayerProgress.shared)
                         .environmentObject(Lang.shared).environment(\.layoutDirection, Lang.shared.direction)
@@ -99,7 +102,8 @@ struct RootView: View {
             Color.clear
                 .fullScreenCover(isPresented: $router.garden) {
                     GardenView(close: { router.garden = false })
-                        .onAppear { Analytics.screen("garden") }
+                        .onAppear { Analytics.minigameOpen("garden") }
+                    .onDisappear { Analytics.minigameClose("garden") }
                         .statusBarHidden()
                         .environmentObject(PlayerProgress.shared)
                         .environmentObject(Lang.shared).environment(\.layoutDirection, Lang.shared.direction)

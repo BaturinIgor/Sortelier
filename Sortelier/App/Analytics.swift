@@ -173,6 +173,20 @@ enum Analytics {
         log(AnalyticsEventScreenView, [AnalyticsParameterScreenName: name, AnalyticsParameterScreenClass: name])
     }
 
+    private static var minigameStart: [String: Date] = [:]
+
+    /// Игрок вошел в мини-игру (pantry, market, big_recipe, garden): screen_view и время входа.
+    static func minigameOpen(_ name: String) {
+        minigameStart[name] = Date()
+        screen(name)
+    }
+
+    /// Игрок вышел из мини-игры: minigame_close с game и seconds (сколько играл).
+    static func minigameClose(_ name: String) {
+        guard let start = minigameStart.removeValue(forKey: name) else { return }
+        log("minigame_close", ["game": name, "seconds": Int(Date().timeIntervalSince(start))])
+    }
+
     /// Обучение - карточки на первых уровнях (basics на 1-м, patience на 2-м, recipes на 6-м).
     static let onboardingIntros = ["basics", "patience", "recipes"]
 

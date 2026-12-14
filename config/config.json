@@ -177,5 +177,9 @@
   "happy": {
     "minutes": 30,
     "perDay": 2
+  },
+  "offer": {
+    "starterLevel": 3,
+    "starterLevel2": 20
   }
 }

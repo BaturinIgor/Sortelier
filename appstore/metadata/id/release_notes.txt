@@ -1,3 +1,4 @@
-Yang baru di 1.3.1:
-- Satu pertanyaan singkat dan opsional: dari mana kamu tahu Sortelier? Jawabanmu membantu kami mengenalkan game ini ke lebih banyak orang
+Yang baru di 1.3.2:
+- Jika video hadiah tidak tersedia, tombolnya kini disembunyikan, bukan tombol yang tidak berfungsi
+- Memperbaiki tombol yang terpotong di layar "Buntu" pada beberapa bahasa
 - Perbaikan bug dan peningkatan

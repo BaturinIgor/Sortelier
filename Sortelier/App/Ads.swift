@@ -30,7 +30,11 @@ final class Ads: NSObject, FullScreenContentDelegate {
     private var loading = false
     private var ad: RewardedAd?
     private var loadedAt = Date.distantPast
+    /// Неудач загрузки подряд; после maxLoadFailures автоповторы прекращаются.
     private var retry = 0
+    private static let maxLoadFailures = 3
+    /// GoogleMobileAds RequestError.noFill ("No ad to show").
+    private static let noFillCode = 1
 
     // текущий показ
     private var waiting: ((Bool) -> Void)?
@@ -156,6 +160,7 @@ final class Ads: NSObject, FullScreenContentDelegate {
                     self.ad = ad
                     self.loadedAt = Date()
                     self.retry = 0
+                    PlayerProgress.shared.adsUnavailable = false
                     if let waiting = self.waiting {
                         self.waiting = nil
                         self.present(placement: self.waitPlacement, completion: waiting)
@@ -165,7 +170,16 @@ final class Ads: NSObject, FullScreenContentDelegate {
                     Analytics.log("ad_load_error", ["error": error?.localizedDescription ?? ""])
                     self.failWaiting()
                     // повтор с растущей паузой: 4, 8, 16... до 64 секунд
-                    self.retry = min(self.retry + 1, 4)
+                    self.retry += 1
+                    if self.retry >= Self.maxLoadFailures {
+                        // AdMob не отдает ролик (нет рекламы в регионе, пустой спрос): не долбим его, ждем нажатия игрока
+                        Analytics.log("ad_load_gave_up", ["error": error?.localizedDescription ?? "", "tries": self.retry])
+                        // именно "нет рекламы" (а не обрыв сети): прячем кнопки роликов до следующего запуска
+                        if let code = error.map({ ($0 as NSError).code }), code == Self.noFillCode {
+                            PlayerProgress.shared.adsUnavailable = true
+                        }
+                        return
+                    }
                     let delay = pow(2.0, Double(self.retry)) * 2
                     DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak self] in self?.load() }
                 }
@@ -228,6 +242,8 @@ final class Ads: NSObject, FullScreenContentDelegate {
         if !started { start() }
         waiting = completion
         waitPlacement = placement
+        // нажатие игрока после остановки повторов дает ровно одну новую попытку
+        if retry >= Self.maxLoadFailures { retry = Self.maxLoadFailures - 1 }
         load()
         DispatchQueue.main.asyncAfter(deadline: .now() + 6) { [weak self] in self?.failWaiting() }
     }

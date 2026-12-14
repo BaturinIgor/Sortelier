@@ -339,7 +339,7 @@ struct StuckView: View {
                         HStack(spacing: 6) { Text(lang.t("stuck.shelf")); CoinIcon(size: 24); Text("\(session.continuePrice)") }
                     }
                     .buttonStyle(GameButtonStyle(palette: .orange))
-                    if !session.adContinueUsed {
+                    if !session.adContinueUsed && progress.adButtonsVisible {
                         Button {
                             session.continueWithAd { _ in }
                         } label: {
@@ -350,10 +350,10 @@ struct StuckView: View {
                     }
                     HStack(spacing: 10) {
                         Button(lang.t(session.costsLife ? "stuck.giveup" : "stuck.giveup.replay"), action: giveUp)
-                            .buttonStyle(GameButtonStyle(palette: .paper))
+                            .buttonStyle(GameButtonStyle(palette: .paper, fontSize: 16))
                         // заново: та же цена, что у "Начать заново" в паузе (жизнь за новый уровень)
                         Button(lang.t("pause.restart"), action: restart)
-                            .buttonStyle(GameButtonStyle(palette: .paper))
+                            .buttonStyle(GameButtonStyle(palette: .paper, fontSize: 16))
                     }
                 }
             }
@@ -380,6 +380,7 @@ struct StuckView: View {
 }
 
 struct WinView: View {
+    @EnvironmentObject private var progress: PlayerProgress
     @ObservedObject var session: GameSession
     let next: () -> Void
     let restart: () -> Void
@@ -397,7 +398,7 @@ struct WinView: View {
                         FitScroll(reserved: (result.reward.coinsAdded > 0 && !session.doubled ? 340 : 250) + (session.nextLevel != nil ? 56 : 0)) {
                             summary(result).padding(.top, 10)
                         }
-                        if result.reward.coinsAdded > 0 && !session.doubled {
+                        if result.reward.coinsAdded > 0 && !session.doubled && progress.adButtonsVisible {
                             Button {
                                 session.doubleCoins { _ in }
                             } label: {
