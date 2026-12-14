@@ -547,7 +547,7 @@ struct OutOfMovesView: View {
                         HStack(spacing: 6) { Text(lang.t("m3.out.buy", MarketBalance.extraMoves)); CoinIcon(size: 24); Text("\(model.extraPrice)") }
                     }
                     .buttonStyle(GameButtonStyle(palette: .orange))
-                    if !model.adUsed {
+                    if !model.adUsed && progress.adButtonsVisible {
                         Button {
                             model.adMoves { _ in }
                         } label: {
@@ -574,6 +574,7 @@ struct OutOfMovesView: View {
 }
 
 struct MarketWinView: View {
+    @EnvironmentObject private var progress: PlayerProgress
     @ObservedObject var model: Match3Model
     let result: MarketResult
     let next: () -> Void
@@ -592,7 +593,7 @@ struct MarketWinView: View {
                 VStack(spacing: 12) {
                     // награды прокручиваются, кнопки всегда на экране
                     FitScroll(reserved: (canDouble ? 340 : 250) + (hasNext ? 56 : 0)) { rewards.padding(.top, 10) }
-                    if canDouble {
+                    if canDouble && progress.adButtonsVisible {
                         Button {
                             model.doubleCoins { _ in }
                         } label: {

@@ -74,6 +74,10 @@ final class PlayerProgress: ObservableObject {
 
     @Published var data: SaveData
     @Published private(set) var now = Date()
+    /// AdMob не отдает ролики (нет рекламы в регионе): кнопки роликов скрыты до следующего запуска. Не сохраняется.
+    @Published var adsUnavailable = false
+    /// Показывать ли кнопки "за рекламу": у VIP награда сразу, поэтому ему всегда.
+    var adButtonsVisible: Bool { isVIP || !adsUnavailable }
 
     private var timer: AnyCancellable?
 
