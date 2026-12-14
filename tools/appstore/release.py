@@ -2,7 +2,8 @@
 ждет, пока сборка этой версии обработается, привязывает самую свежую сборку к версии и ставит
 контактную почту для проверяющего. С --submit еще и отправляет версию на проверку.
 
-python3 tools/appstore/release.py [--build N] [--submit] [--wait-minutes 60]
+python3 tools/appstore/release.py [--build N] [--submit] [--withdraw] [--wait-minutes 60]
+--withdraw: сначала отозвать версию с проверки (если она ждет проверки), потом привязать новую сборку.
 Ключ: ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8. Запуск в CI (workflow "App Store release").
 """
 import argparse
@@ -38,15 +39,35 @@ def find_build(app, vstring, number, wait_minutes):
         time.sleep(60)
 
 
+def withdraw(app):
+    """Отзывает отправки на проверку, которые еще не завершены, и ждет, пока версия станет редактируемой."""
+    for sub in get_all(f"/v1/apps/{app}/reviewSubmissions?limit=20"):
+        state = sub["attributes"].get("state")
+        if state in ("WAITING_FOR_REVIEW", "IN_REVIEW"):
+            call("PATCH", f"/v1/reviewSubmissions/{sub['id']}", {"data": {"type": "reviewSubmissions", "id": sub["id"],
+                 "attributes": {"canceled": True}}})
+            print("withdrawn submission", sub["id"], "was", state)
+    for _ in range(30):
+        states = [v["attributes"]["appStoreState"] for v in get_all(f"/v1/apps/{app}/appStoreVersions?filter[platform]=IOS")
+                  if v["attributes"]["versionString"] == marketing_version()]
+        print("version state:", states)
+        if states and states[0] in EDITABLE:
+            return
+        time.sleep(20)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--build", type=int, default=0, help="номер сборки (по умолчанию самая свежая)")
     ap.add_argument("--submit", action="store_true", help="отправить версию на проверку")
+    ap.add_argument("--withdraw", action="store_true", help="отозвать версию с проверки перед привязкой сборки")
     ap.add_argument("--wait-minutes", type=int, default=60)
     args = ap.parse_args()
 
     app = get_all(f"/v1/apps?filter[bundleId]={BUNDLE}")[0]["id"]
     vstring = marketing_version()
+    if args.withdraw:
+        withdraw(app)
     versions = get_all(f"/v1/apps/{app}/appStoreVersions?filter[platform]=IOS")
     version = next((v for v in versions if v["attributes"]["versionString"] == vstring), None)
     if not version or version["attributes"]["appStoreState"] not in EDITABLE:

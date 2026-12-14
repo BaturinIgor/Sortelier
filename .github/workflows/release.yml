@@ -14,6 +14,10 @@ on:
         description: "Отправить на проверку"
         type: boolean
         default: false
+      withdraw:
+        description: "Сначала отозвать версию с проверки"
+        type: boolean
+        default: false
   push:
     branches: ["main"]
 
@@ -43,4 +47,5 @@ jobs:
             [ -n "$n" ] && args="$args --build $n" && echo "waiting for build $n"
           fi
           [ "${{ github.event.inputs.submit }}" = "true" ] && args="$args --submit"
+          [ "${{ github.event.inputs.withdraw }}" = "true" ] && args="$args --withdraw"
           python3 tools/appstore/release.py $args
