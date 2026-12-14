@@ -136,9 +136,9 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.personal.sortelier
         PRODUCT_NAME: Sortelier
-        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-        # запасная иконка для теста страницы App Store (Product Page Optimization): выбирается только в App Store Connect
-        ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES: AppIconTeal
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIconTeal
+        # запасная старая иконка (оранжевая) для теста страницы App Store (Product Page Optimization): выбирается только в App Store Connect
+        ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES: AppIcon
         # Только iPhone: пресет xcodegen для приложения иначе ставит 1,2, и App Store требует снимки iPad
         TARGETED_DEVICE_FAMILY: "1"
         # Firebase через Swift Package Manager требует -ObjC.
