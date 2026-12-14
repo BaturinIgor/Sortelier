@@ -102,6 +102,13 @@ final class GameSession: ObservableObject {
         }
         pendingDish = nil
         // снимок окна победы: уровень сразу засчитывается (-uiLevel 35 -uiWin)
+        // снимок окна "Застрял" (-uiLevel 35 -uiStuck)
+        if UIDebug.flag("uiStuck") {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { [weak self] in
+                guard let self = self, self.phase == .playing else { return }
+                self.phase = .stuck
+            }
+        }
         if UIDebug.flag("uiWin") {
             DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { [weak self] in
                 guard let self = self, self.phase == .playing else { return }

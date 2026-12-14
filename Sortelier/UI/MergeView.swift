@@ -21,7 +21,11 @@ struct MergeView: View {
     /// Что показать внизу: предмет на доске (с номером клетки) или нужное для заказа.
     @State private var focus: Focus?
     @State private var granted: Granted?
+    #if DEBUG
+    @State private var showEnergy = UIDebug.flag("uiEnergy")
+    #else
     @State private var showEnergy = false
+    #endif
 
     enum Focus: Equatable {
         case cell(Int, MergeItem)

@@ -350,10 +350,10 @@ struct StuckView: View {
                     }
                     HStack(spacing: 10) {
                         Button(lang.t(session.costsLife ? "stuck.giveup" : "stuck.giveup.replay"), action: giveUp)
-                            .buttonStyle(GameButtonStyle(palette: .paper))
+                            .buttonStyle(GameButtonStyle(palette: .paper, fontSize: 16))
                         // заново: та же цена, что у "Начать заново" в паузе (жизнь за новый уровень)
                         Button(lang.t("pause.restart"), action: restart)
-                            .buttonStyle(GameButtonStyle(palette: .paper))
+                            .buttonStyle(GameButtonStyle(palette: .paper, fontSize: 16))
                     }
                 }
             }
