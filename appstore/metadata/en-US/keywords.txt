@@ -1,1 +1,1 @@
-sort,puzzle,cooking,food,recipe,goods,shelf,kitchen,chef,restaurant,match,triple,merge,casual,brain
+puzzle,cooking,food,recipe,shelf,kitchen,chef,restaurant,match 3,merge game,sorting game,no ads

@@ -1,3 +1,4 @@
-Novedades de la 1.3.1:
-- Una pregunta breve y opcional: ¿dónde conociste Sortelier? Tu respuesta nos ayuda a darlo a conocer a más gente
+Novedades de la 1.3.2:
+- Si no hay un vídeo con recompensa disponible, sus botones ahora se ocultan en lugar de no hacer nada
+- Corregido un botón cortado en la pantalla «Atascado» en algunos idiomas
 - Corrección de errores y mejoras

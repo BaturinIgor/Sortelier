@@ -1,3 +1,4 @@
-What's new in 1.3.1:
-- One short optional question: where did you hear about Sortelier? Your answer helps us tell more people about the game
+What's new in 1.3.2:
+- If a rewarded video is not available for you, its buttons are now hidden instead of doing nothing
+- Fixed a cut-off button on the "Stuck" screen in some languages
 - Bug fixes and improvements
