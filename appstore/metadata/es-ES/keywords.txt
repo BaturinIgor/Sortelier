@@ -1,1 +1,1 @@
-puzzle,rompecabezas,clasificar,cocinar,comida,recetas,estantes,chef,restaurante,casual,fusionar
+juego,ordenar,combinar,asmr,objetos,puzzle,rompecabezas,clasificar,cocinar,comida,recetas,chef

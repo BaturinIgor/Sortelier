@@ -1,1 +1,1 @@
-puzzle,casse-tête,recettes,étagères,chef,restaurant,nourriture,fusion,logique,casual,boulangerie
+jeu,tri,chef,puzzle,casse-tête,recettes,étagères,restaurant,nourriture,logique,casual,boulangerie
