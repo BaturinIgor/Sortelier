@@ -1,1 +1,1 @@
-puzzle,rompicapo,ricette,cibo,scaffali,chef,ristorante,unisci,casual,logica,cuoco,pasticceria
+gioco,cucinare,puzzle,oggetti,rompicapo,ricette,cibo,scaffali,chef,ristorante,casual,logica

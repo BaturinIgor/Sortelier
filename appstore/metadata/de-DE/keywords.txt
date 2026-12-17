@@ -1,1 +1,1 @@
-Puzzle,Denkspiel,Rätsel,Sortierspiel,Kochspiel,Essen,Rezepte,Regal,Küche,Restaurant,Merge,Casual
+kochspiele,spiele,waren,sortierspiele,sortierspiel,kochspiel,spiel,essen
